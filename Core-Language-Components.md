@@ -1,0 +1,3 @@
+![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/language_side.png)
+
+This second set of components represents the language “front-end”. A user types or speaks a command (or question, or statement of fact), which is interpreted by a parser called the ECG Analyzer (Bryant 2008). This parser uses a grammar we’ve developed (called Embodied Construction Grammar) which incorporates theories/representations from linguistics, and outputs a “Semantic Specification” (which includes both syntactic and semantic information about the input sentence – e.g., meaning). 
