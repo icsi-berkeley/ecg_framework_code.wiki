@@ -22,6 +22,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 * TEXT
 * TEXT
 * TEXT
+
 # Core ECG Grammar
 * TEXT
 * TEXT
