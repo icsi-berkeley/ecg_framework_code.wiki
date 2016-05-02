@@ -8,8 +8,8 @@ The Core UI-Agent ([file](https://github.com/icsi-berkeley/framework_code/blob/m
 
 Internally, the process of producing an n-tuple from text input consists of several steps.
 1. First, the text is input to the [ECG Analyzer](#ecg-analyzer). In the current implementation, this runs via Jython on a local server, and the UI-Agent connects to it through a proxy Analyzer. 
-2) The ECG Analyzer uses an [ECG Grammars(#Core-ECG-Grammar) to parse the text input, and outputs a syntactic and semantic analysis (SemSpec).
-3) The UI-Agent then feeds the SemSpec to the [Core Specializer](#Core-Specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.  
+2) The ECG Analyzer uses an [ECG Grammars(#core-ecg-grammar) to parse the text input, and outputs a syntactic and semantic analysis (SemSpec).
+3) The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.  
 
 # ECG Analyzer
 
