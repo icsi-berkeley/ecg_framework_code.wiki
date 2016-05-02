@@ -4,6 +4,6 @@ This documentation is intended to describe the function and implementation of th
 
 # Core UI-Agent
 
-The Core UI-Agent (src/main/nluas/language/user_agent.py) modulates input/output interactions with the user. The UI-Agent receives text/speech as input, and produces an n-tuple as output, which it sends to a Problem Solver. Like the Core Problem Solver, the UI-Agent subclasses the Core-Agent module (src/main/nluas/core_agent.py), declaring a channel name and subscribing to the "ProblemSolver" channel. This is how a line of communication is established between the language and action sides of the system.
+The Core UI-Agent ([test](src/main/nluas/language/user_agent.py)) modulates input/output interactions with the user. The UI-Agent receives text/speech as input, and produces an n-tuple as output, which it sends to a Problem Solver. Like the Core Problem Solver, the UI-Agent subclasses the Core-Agent module (src/main/nluas/core_agent.py), declaring a channel name and subscribing to the "ProblemSolver" channel. This is how a line of communication is established between the language and action sides of the system.
 
 Internally, the process of producing an n-tuple from text/speech input consists of several steps.
