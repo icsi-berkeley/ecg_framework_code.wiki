@@ -13,19 +13,34 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 # ECG Analyzer
 
-TEXT
-TEXT
-TEXT
-TEXT
-TEXT
-TEXT
-TEXT
-TEXT
-TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
 # Core ECG Grammar
-
-TEXT
-TEXT
-TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
 
 # Core Specializer
+
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
+* TEXT
