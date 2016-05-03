@@ -143,6 +143,16 @@ Besides simply filling in the values from the RD (ontological-category, givennes
 1. **Pointer inversion**: it crawls the SemSpec and finds modifiers, such as adjectives or prepositional-phrases, that point to a given RD, and then incorporates this information into an objectDescriptor.  
 2. **Referent resolution**: in the case of a pronoun or one-anaphora, the Core Specializer searches through its stack of previous referents, and attempts to unify the current objectDescriptor with a previous referent.
 
+For example, "the red box" might output an objectDescriptor that resembles the following:  
+
+`{objectDescriptor: {  
+     color: red  
+     type: box,  
+     givenness: uniquelyIdentifiable  
+     number: singular  
+`
+
+
 
 ###[`specialize_fragment(self, fs)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
 
