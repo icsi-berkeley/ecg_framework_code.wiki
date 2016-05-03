@@ -91,7 +91,13 @@ The Core Specializer file can be found [here](https://github.com/icsi-berkeley/f
 
 [**`specialize(self, fs)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L151-180)
 
-This is a bound (class) method that takes a Feature-Structure (SemSpec) _fs _as input, and outputs an n-tuple. 
+This is a bound (class) method that takes a SemSpec or "Feature-Structure" (fs) as input, and outputs an n-tuple. Of course, there is a considerable amount of processing that goes on between the call to specialize and the output of an n-tuple. 
+
+First, the Core Specializer checks whether the SemSpec is an utterance with discourse information; if it's not (e.g., a sentence fragment like "the red box"), the Specializer calls _specialize_fragment_ (see below), and produces a fragmented n-tuple.
+
+[**`specialize_fragment(self, fs)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
+
+This specializes the SemSpec for a sentence fragment, such as "the red one", or another non-discourse utterance. The Core Specializer has procedures built in for the majority of the potential meanings in the core grammar. However, system integrators might want to subclass the Core-Specializer and extend this method to cover domain-specific meanings as well.
 
 
 
