@@ -8,7 +8,20 @@ See the [Transport documentation](https://github.com/icsi-berkeley/framework_cod
 
 # Core Agent
 
-The [Core Agent](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/core_agent.py)
+The [Core Agent](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/core_agent.py) defines a class that has the ability to send and receive n-tuples. Both the [Core UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent) and the [Core Problem Solver](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules#problem-solver) subclass the Core Agent.
+
+A Core Agent is designed to be easy to initialize. The only required argument is the desired name of the channel, e.g.:
+
+`python core_agent.py Agent1`
+
+The above command would create a CoreAgent with a channel name of "Agent1". All CoreAgents have a [Transport object](https://github.com/icsi-berkeley/framework_code/wiki/Transport-Documentation) as a field  attribute, as well as:
+* Name ("Agent1")  
+* Federation (by default, this is set to "FED1")  
+* Address (the concatenation of a federation and a name, such as "FED1_Agent1")
+
+The _federation_ is an important attribute, since it helps avoid potential name collisions, in the event of running multiple same-named agents on the same network. The federation can be set with an environment variable, e.g.:
+
+`export $ECG_FED=FED1`
 
 # N-tuple Templates
 
