@@ -1,5 +1,3 @@
-# Core Specializer
-
 As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf) (Khayrallah, Trott, & Feldman 2015), the Specializer receives a SemSpec as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
 
 Below is an n-tuple for the sentence "John saw the box."; note the similarities to the SemSpec above. 
@@ -12,7 +10,7 @@ The Core Specializer file can be found [here](https://github.com/icsi-berkeley/f
 
 Below is a description of the most important methods in the CoreSpecializer, as well as a walkthrough of how an n-tuple for the sentence "John saw the box.". ********
 
-## Relevant methods
+# Relevant methods
 
 ###[`specialize(self, fs)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L151-180)
 
