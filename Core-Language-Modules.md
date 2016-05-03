@@ -14,6 +14,8 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 ## Relevant Methods
 
+**`output_stream`**
+
 Importantly, the Core UI-Agent interacts with the user with the _output_stream_ method. By default, this simply prints to the Terminal/Bash window, but system integrators could easily subclass the UI-Agent and define a new mode of user interaction, such as speech or even a GUI. 
 
 
@@ -36,7 +38,7 @@ This returns a dictionary containing:
 2. _'costs'_: the unification cost for each of the above parses  
 3. _'spans'_: the constructional spans, which can be used for coreference resolution  
 
-`issubtype(self, typsystem, child, parent`
+**`issubtype(self, typsystem, child, parent`**
 
 This returns a boolean if CHILD is a subtype of PARENT in the given TYPESYSTEM:
 
