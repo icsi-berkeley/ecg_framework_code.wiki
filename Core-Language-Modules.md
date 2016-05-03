@@ -85,11 +85,11 @@ As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf)
 
 The Core Specializer uses [n-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to determine which aspects of the SemSpec to extract. More information about the actual design of n-tuple templates can be found on the page describing the [Core Communication Modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules). This section is dedicated to describing the process by which the Core Specializer produces an n-tuple, and the methods used to do this.
 
-The Core Specializer file can be found [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py), and contains additional documentation on the methods.
+The Core Specializer file can be found [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py), and contains additional documentation on the methods.
 
 ## Relevant methods
 
-**`specialize(self, fs)`**
+**`specialize(self, fs)`** [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L151)
 
 This is a bound (class) method that takes a Feature-Structure (SemSpec) _fs _as input, and outputs an n-tuple. 
 
