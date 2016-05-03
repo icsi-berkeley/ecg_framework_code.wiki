@@ -1,4 +1,4 @@
-![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/language_side.png)
+![(Language-side modules)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/language_side.png)
 
 This documentation is intended to describe the function and implementation of the four primary language-side modules of the NLU system. As mentioned in the system overview, each of these "core" modules can be extended for a given domain, to fulfill any new tasks or requirements for an application. Hopefully, the language-side modules will not require too many changes; we foresee the primary **deltas** being new n-tuple templates for the Specializer, as well as new vocabulary and ontology items for the ECG Grammar. 
 
@@ -80,5 +80,7 @@ The Core ECG Grammar is a collection of constructions, schemas, and ontology ite
 The grammars are found in the [ecg-grammars repository](https://github.com/icsi-berkeley/ecg_grammars) and much more information about ECG can be found in the [corresponding wiki](https://github.com/icsi-berkeley/ecg_grammars/wiki).
 
 # Core Specializer
+
+As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf)(Khayrallah, Trott, & Feldman 2015), the Specializer receives a Semantic Specification as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
 
 
