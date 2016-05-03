@@ -75,7 +75,9 @@ This returns a boolean if CHILD is a subtype of PARENT in the given TYPESYSTEM:
 
 # Core ECG Grammar
 
+The Core ECG Grammar is a collection of constructions, schemas, and ontology items, which, once domain vocabulary is added, can be used to produce semantic analyses of text. The grammar is partitioned into "packages" according to particular grammatical and semantic categories. These packages can then be imported as needed for a given domain.
 
+The grammars are found in the [ecg-grammars repository](https://github.com/icsi-berkeley/ecg_grammars) and much more information about ECG can be found in the [corresponding wiki](https://github.com/icsi-berkeley/ecg_grammars/wiki).
 
 # Core Specializer
 
