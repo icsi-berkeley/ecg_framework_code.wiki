@@ -36,6 +36,16 @@ This method is called when the Problem Solver requests clarification on an under
 
 The user's response is then parsed, specialized, and integrated back into the original n-tuple, which is then sent back to the Problem Solver. 
 
+**`callback(self, ntuple)`**
+
+All classes that inherit from the Core-Agent have a _callback_ method. When an Agent subscribes to a particular channel, it specifies that this _callback_ method should be called when messages are received on that channel. Multiple callbacks can be defined for different channels.
+
+The Core UI-Agent defines only one callback method, which is used when it subscribes to the Problem-Solver channel. In the case of most n-tuples from the Problem Solver, the UI-Agent simply prints the encoded message to the screen using _output_stream_, such as:
+
+`>> FED1_ProblemSolver: Sorry, I don't know what you mean by 'the purple box'.`
+
+In the case of a request for clarification, the _process_clarification_ method is called.
+
 # ECG Analyzer
 
 The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf)) uses an ECG Grammar to produce a syntactic and semantic analysis of an utterance, called a Semantic Specification (SemSpec). 
