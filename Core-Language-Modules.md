@@ -29,7 +29,7 @@ Since the ECG Analyzer is written in Java, our system runs this via Jython on a 
 
 ## Relevant methods
 
-`parse(self, sentence)`
+**`parse(self, sentence)`**
 
 This returns a dictionary containing:  
 1. _'parse'_: a list of potential parses, which are simplified versions of the SemSpec feature-structure  
