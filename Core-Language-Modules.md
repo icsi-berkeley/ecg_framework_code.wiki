@@ -53,7 +53,7 @@ In the case of a request for clarification, the _process_clarification_ method i
 
 # ECG Analyzer
 
-The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf)) uses an ECG Grammar to produce a syntactic and semantic analysis of an utterance, called a Semantic Specification (SemSpec). 
+The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf)) uses an ECG Grammar to produce a syntactic and semantic analysis of an utterance, called a Semantic Specification (SemSpec). Below is the SemSpec for the sentence "John saw the box"; note that the nested boxes with a red "S" denote schemas and their roles (the meaning pole), and the boxes with a green "C" denote constructional spans and their features. 
 
 ![(Sample SemSpec for "John saw the box")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/semspec_see.png)
 
