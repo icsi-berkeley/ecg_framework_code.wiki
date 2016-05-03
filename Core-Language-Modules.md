@@ -12,12 +12,29 @@ Internally, the process of producing an n-tuple from text input consists of seve
 2. The ECG Analyzer uses an [ECG Grammar](#core-ecg-grammar) to parse the text input, and outputs a syntactic and semantic analysis (SemSpec).  
 3. The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.   
 
-## Relevant Methods
+### Relevant Methods
 
-**`output_stream`**
+**`output_stream(self, tag, message)`**
 
-Importantly, the Core UI-Agent interacts with the user with the _output_stream_ method. By default, this simply prints to the Terminal/Bash window, but system integrators could easily subclass the UI-Agent and define a new mode of user interaction, such as speech or even a GUI. 
+Importantly, the Core UI-Agent interacts with the user with the _output_stream_ method. By default, this simply prints the MESSAGE to the Terminal/Bash window, prefaced by the TAG (e.g. "UI-AGENT"), but system integrators could easily subclass the UI-Agent and define a new mode of user interaction, such as speech or even a GUI. 
 
+**`prompt(self)`**
+
+This begins a loop wherein the UI-Agent continually prompts the user for input. This includes "control" input, like 'd' (for debug mode, which prints out n-tuples using the _output_stream_ method), and 'q' (which quits the system), but also normal language input, like "John ran into the room", or "Robot1, push the blue box 3 inches north!"
+
+In the case of language input, the UI-Agent calls _process_input_, and if a valid JSON n-tuple is produced, it sends the n-tuple to the Problem Solver.
+
+**`process_input(self, msg)`**
+
+This is the main control method of the UI-Agent. It takes a String as input, which it feeds to the ECG Analyzer. The UI-Agent then passes the resulting SemSpec (or SemSpecs) to the Specializer, to produce an n-tuple, and returns a JSON-encoded version of the n-tuple.
+
+**`process_clarification(self, tag, msg, ntuple)`**
+
+This method is called when the Problem Solver requests clarification on an under-specified input, such as "the red box" when there are multiple red boxes. In this case, the UI-Agent prompts the user for more input, using the message sent back from the Problem Solver, e.g.:
+
+`> which red box?`
+
+The user's response is then parsed, specialized, and integrated back into the original n-tuple, which is then sent back to the Problem Solver. 
 
 # ECG Analyzer
 
@@ -29,7 +46,7 @@ In terms of the underlying theory, this SemSpec contains the parameters to produ
 
 Since the ECG Analyzer is written in Java, our system runs this via Jython on a local server, using a customized Analyzer class ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py)). 
 
-## Relevant methods
+### Relevant methods
 
 **`parse(self, sentence)`**
 
