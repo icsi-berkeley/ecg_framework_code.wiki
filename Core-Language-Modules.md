@@ -85,7 +85,7 @@ As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf)
 
 Below is a sample n-tuple for the sentence "John ran to the store".
 
-![(Sample n-tuple for "John ran to the store")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/ntuple_example.png)
+![(Sample n-tuple for "John ran to the store")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/ntuple_img.png)
 
 The Core Specializer uses [n-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to determine which aspects of the SemSpec to extract. More information about the actual design of n-tuple templates can be found on the page describing the [Core Communication Modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules). This section is dedicated to describing the process by which the Core Specializer produces an n-tuple, and the methods used to do this.
 
