@@ -4,6 +4,8 @@ If two Transports can't talk to each other, it's probably because
 they're on different subnets. Run one instance of `bridge_client.py`
 on each subnet to get them to communicate.
 
+If you want to use C++ on Windows to communicate with Transport, see below for a class to do that.
+
 NOTE: Multiple federations on the same subnets will not currently
 work without a fix from the author of Pyre.
 
