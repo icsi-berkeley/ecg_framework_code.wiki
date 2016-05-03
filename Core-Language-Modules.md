@@ -1,11 +1,10 @@
 ![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/language_side.png)
 
-This documentation is intended to describe the function and implementation of the four primary language-side components of the NLU system. As mentioned in the system overview, each of these "core" components  
+This documentation is intended to describe the function and implementation of the four primary language-side modules of the NLU system. As mentioned in the system overview, each of these "core" modules can be extended for a given domain, to fulfill any new tasks or requirements for an application. Hopefully, the language-side modules will not require too many changes; we foresee the primary **deltas** being new n-tuple templates for the Specializer, as well as new vocabulary and ontology items for the ECG Grammar. 
 
 # Core UI-Agent
 
 The Core UI-Agent ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py)) modulates input/output interactions with the user. The UI-Agent receives text/speech as input, and produces an n-tuple as output, which it sends to a Problem Solver. Like the Core Problem Solver, the UI-Agent subclasses the Core-Agent module ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py)), declaring a channel name and subscribing to the "ProblemSolver" channel. This is how a line of communication is established between the language and action sides of the system.
-
 
 Internally, the process of producing an n-tuple from text input consists of several steps:
 
@@ -13,7 +12,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 2. The ECG Analyzer uses an [ECG Grammar](#core-ecg-grammar) to parse the text input, and outputs a syntactic and semantic analysis (SemSpec).  
 3. The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.   
 
-Importantly, the Core UI-Agent 
+Importantly, the Core UI-Agent interacts with the user with the _output_stream_ method. By default, this simply prints to the Terminal/Bash window, but system integrators could easily subclass the UI-Agent and define a new mode of user interaction, such as speech or even a GUI. 
 
 
 # ECG Analyzer
