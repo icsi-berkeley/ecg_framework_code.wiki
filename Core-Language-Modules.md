@@ -86,4 +86,4 @@ The grammars are found in the [ecg-grammars repository](https://github.com/icsi-
 
 # Core Specializer
 
-The Core Specializer receives a SemSpec as input, and produces an n-tuple as output. Considerably more documentation about the Specializer can be found **[here]**(https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer). 
+The Core Specializer receives a SemSpec as input, and produces an n-tuple as output. Considerably more documentation about the Specializer can be found [**here**](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer); the documentation is detailed enough to merit its own page.
