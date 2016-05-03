@@ -14,17 +14,17 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 ## Relevant Methods
 
-**`output_stream(self, tag, message)`**
+[**`output_stream(self, tag, message)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py#L116-117)
 
 Importantly, the Core UI-Agent interacts with the user with the _output_stream_ method. By default, this simply prints the MESSAGE to the Terminal/Bash window, prefaced by the TAG (e.g. "UI-AGENT"), but system integrators could easily subclass the UI-Agent and define a new mode of user interaction, such as speech or even a GUI. 
 
-**`prompt(self)`**
+[**`prompt(self)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py#L146-167)
 
 This begins a loop wherein the UI-Agent continually prompts the user for input. This includes "control" input, like 'd' (for debug mode, which prints out n-tuples using the _output_stream_ method), and 'q' (which quits the system), but also normal language input, like "John ran into the room", or "Robot1, push the blue box 3 inches north!"
 
 In the case of language input, the UI-Agent calls _process_input_, and if a valid JSON n-tuple is produced, it sends the n-tuple to the Problem Solver.
 
-**`process_input(self, msg)`**
+[**`process_input(self, msg)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py#L94-114)
 
 This is the main control method of the UI-Agent. It takes a String as input, which it feeds to the ECG Analyzer. The UI-Agent then passes the resulting SemSpec (or SemSpecs) to the Specializer, to produce an n-tuple, and returns a JSON-encoded version of the n-tuple.
 
