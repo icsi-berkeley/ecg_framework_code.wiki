@@ -16,7 +16,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 # ECG Analyzer
 
-
+The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf))
 
 # Core ECG Grammar
 
