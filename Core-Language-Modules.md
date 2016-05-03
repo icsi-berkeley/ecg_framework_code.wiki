@@ -89,7 +89,7 @@ The Core Specializer file can be found [here](https://github.com/icsi-berkeley/f
 
 ## Relevant methods
 
-**`specialize(self, fs)`** [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L151)
+[**`specialize(self, fs)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L151-180)
 
 This is a bound (class) method that takes a Feature-Structure (SemSpec) _fs _as input, and outputs an n-tuple. 
 
