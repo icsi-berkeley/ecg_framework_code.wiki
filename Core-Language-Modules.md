@@ -116,7 +116,25 @@ Then, for each key/value pairing in the event template, the Core Specializer cal
 
 [**`fill_value(self, key, value, input_schema)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L268-310)
 
-This is one of the most important methods in the Core Specializer, since it defines procedures by which the declarative templates can guide the Specializer's actions. 
+This is one of the most important methods in the Core Specializer, since it defines procedures by which the declarative templates can guide the Specializer's actions. The method takes as input a key name, the template value, and the schema to extract the information from. A series of conditions are then evaluated; the template value is investigated to determine how to represent the final output for this key in the n-tuple. The key, meanwhile, corresponds to the same-named role in the schema.
+
+For example, if the key is "eventProcess", and the value is the dictionary...
+
+`{'parameters': 'eventProcess'}`
+
+...the CoreSpecializer knows to call the _fill_parameters_ method (see below) on the contents of the _eventProcess_ role.
+
+If the key is "protagonist", and the value is the dictionary...
+
+`{'descriptor': 'objectDescriptor'}`
+
+...the CoreSpecializer knows to the call the get_objectDescriptor on the contents of the _protagonist_ role.
+
+
+[**`fill_parameters(self, eventProcess)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L208-231)
+
+This method identifies the corresponding [parameter template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#parameter-templates)
+
 
 [**`specialize_fragment(self, fs)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
 
