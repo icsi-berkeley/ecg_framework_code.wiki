@@ -50,7 +50,7 @@ In the case of a request for clarification, the _process_clarification_ method i
 
 The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf)) uses an ECG Grammar to produce a syntactic and semantic analysis of an utterance, called a Semantic Specification (SemSpec). 
 
-![(Sample SemSpec for "John moved into the room")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/semspec.png)
+![(Sample SemSpec for "John ran into the room")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/semspec.png)
 
 In terms of the underlying theory, this SemSpec contains the parameters to produce action or simulated action. Details of the parsing procedure are discussed in Bryant's dissertation, but for our purposes, the most important aspect is that the Analyzer does not change across applications - the same "core" Analyzer can be used for any purpose. 
 
@@ -81,6 +81,14 @@ The grammars are found in the [ecg-grammars repository](https://github.com/icsi-
 
 # Core Specializer
 
-As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf)(Khayrallah, Trott, & Feldman 2015), the Specializer receives a Semantic Specification as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
+As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf)(Khayrallah, Trott, & Feldman 2015), the Specializer receives a SemSpec as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
+
+![(Sample n-tuple for "John ran into the room")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/ntuple_example.png)
+
+The Core Specializer uses [n-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to determine which aspects of the SemSpec to extract. More information about the actual design of n-tuple templates can be found on the page describing the [Core Communication Modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules). This section is dedicated to describing the process by which the Core Specializer produces an n-tuple, and the methods used to do this.
+
+The Core Specializer file can be found [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py), and contains additional documentation on the methods.
+
+
 
 
