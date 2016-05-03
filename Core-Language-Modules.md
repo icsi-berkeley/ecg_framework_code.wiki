@@ -17,7 +17,7 @@ Importantly, the Core UI-Agent interacts with the user with the _output_stream_ 
 
 # ECG Analyzer
 
-The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf))
+The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf)) uses an ECG Grammar to produce a syntactic and semantic analysis of an utterance, called a Semantic Specification (SemSpec). In terms of the underlying theory, this SemSpec contains the parameters to produce action or simulated action. Details of the parsing procedure are discussed in Bryant's dissertation, but for our purposes, the most important aspect is that the Analyzer does not change across applications - the same "core" Analyzer can be used for any purpose. 
 
 # Core ECG Grammar
 
