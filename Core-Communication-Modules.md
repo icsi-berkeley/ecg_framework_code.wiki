@@ -6,6 +6,6 @@ The [language](https://github.com/icsi-berkeley/framework_code/wiki/Core-Languag
 
 N-tuple templates serve two primary functions in our system:
 
-1. **Declarative instructions**: While building an n-tuple, the templates act as declarative specifications for which aspects of the Semantic Specification the [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-specializer)should extract, and give instructions on how the output should be formatted.  
+1. **Declarative instructions**: While building an n-tuple, the templates act as declarative specifications for which aspects of the Semantic Specification the [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-specializer) should extract, and give instructions on how the output should be formatted.  
 2. **Shared semantics**: Templates are oriented towards particular tasks, and are shared between the Specializer and Problem Solver, which establishes a shared vocabulary and semantics between a human user and a robot agent (or other task).  
 
