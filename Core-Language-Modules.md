@@ -145,12 +145,10 @@ Besides simply filling in the values from the RD (ontological-category, givennes
 
 For example, "the red box" might output an objectDescriptor that resembles the following:  
 
-`{`  
-     `color: red`   
-    ` type: box,`  
-     `givenness: uniquelyIdentifiable`  
-    ` number: singular`  
-`}`
+`{color: red`   
+` type: box,`  
+`givenness: uniquelyIdentifiable`  
+` number: singular}`
 
 
 
