@@ -29,12 +29,20 @@ Since the ECG Analyzer is written in Java, our system runs this via Jython on a 
 
 ## Relevant methods
 
-`parse(self, sentence`
+`parse(self, sentence)`
 
-This returns a dictionary containing:
+This returns a dictionary containing:  
 1. _'parse'_: a list of potential parses, which are simplified versions of the SemSpec feature-structure  
 2. _'costs'_: the unification cost for each of the above parses  
 3. _'spans'_: the constructional spans, which can be used for coreference resolution  
+
+`issubtype(self, typsystem, child, parent`
+
+This returns a boolean if CHILD is a subtype of PARENT in the given TYPESYSTEM:
+
+`>>> analyzer.issubtype("SCHEMA", "MotionPath", "Process")`  
+`True`
+
 
 # Core ECG Grammar
 
