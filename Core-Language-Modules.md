@@ -14,7 +14,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 ### Relevant Methods
 
-### **`output_stream(self, tag, message)`**
+**`output_stream(self, tag, message)`**
 
 Importantly, the Core UI-Agent interacts with the user with the _output_stream_ method. By default, this simply prints the MESSAGE to the Terminal/Bash window, prefaced by the TAG (e.g. "UI-AGENT"), but system integrators could easily subclass the UI-Agent and define a new mode of user interaction, such as speech or even a GUI. 
 
