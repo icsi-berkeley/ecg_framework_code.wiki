@@ -150,9 +150,6 @@ For example, "the red box" might output an objectDescriptor that resembles the f
 `givenness: uniquelyIdentifiable`  
 ` number: singular}`
 
-
-
-
 ###[`specialize_fragment(self, fs)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
 
 This specializes the SemSpec for a sentence fragment, such as "the red one", or another non-discourse utterance. The Core Specializer has procedures built in for the majority of the potential meanings in the core grammar. However, system integrators might want to subclass the Core-Specializer and extend this method to cover domain-specific meanings as well.
