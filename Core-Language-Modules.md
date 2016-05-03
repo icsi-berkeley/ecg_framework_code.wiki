@@ -28,7 +28,7 @@ In the case of language input, the UI-Agent calls _process_input_, and if a vali
 
 This is the main control method of the UI-Agent. It takes a String as input, which it feeds to the ECG Analyzer. The UI-Agent then passes the resulting SemSpec (or SemSpecs) to the Specializer, to produce an n-tuple, and returns a JSON-encoded version of the n-tuple.
 
-**`process_clarification(self, tag, msg, ntuple)`**
+[**`process_clarification(self, tag, msg, ntuple)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py#L171-197)
 
 This method is called when the Problem Solver requests clarification on an under-specified input, such as "the red box" when there are multiple red boxes. In this case, the UI-Agent prompts the user for more input, using the message sent back from the Problem Solver, e.g.:
 
@@ -36,7 +36,7 @@ This method is called when the Problem Solver requests clarification on an under
 
 The user's response is then parsed, specialized, and integrated back into the original n-tuple, which is then sent back to the Problem Solver. 
 
-**`callback(self, ntuple)`**
+[**`callback(self, ntuple)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py#L119-134)
 
 All classes that inherit from the Core-Agent have a _callback_ method. When an Agent subscribes to a particular channel, it specifies that this _callback_ method should be called when messages are received on that channel. Multiple callbacks can be defined for different channels.
 
