@@ -19,7 +19,7 @@ As a block box, the [language-side modules](https://github.com/icsi-berkeley/fra
 ## Communication
 * Transport  
 * Core Agent  
-* N-tuple templates  
+* [N-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates)
 
 
 
