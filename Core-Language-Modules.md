@@ -128,12 +128,20 @@ If the key is "protagonist", and the value is the dictionary...
 
 `{'descriptor': 'objectDescriptor'}`
 
-...the CoreSpecializer knows to the call the get_objectDescriptor on the contents of the _protagonist_ role.
+...the CoreSpecializer knows to the call the _get_objectDescriptor_ method (see below) on the contents of the _protagonist_ role.
 
 
 [**`fill_parameters(self, eventProcess)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L208-231)
 
 This method identifies the corresponding [parameter template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#parameter-templates)
+
+[**`get_objectDescriptor(self, item, resolving=False)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L455-491)
+
+This method identifies the corresponding [descriptor template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#descriptor-templates) (in this case, the objectDescriptor template). In our system, _objectDescriptors_ are general descriptions of referents in the SemSpec (an "RD", or "Referent Descriptor"). The Core Specializer has no world model, so it can't actually determine a real-world referent, but it can package the information in a simple, accessible way, so that the Problem Solver _can_ determine the real-world referent (or, in some cases, request clarification).
+
+Besides simply filling in the values from the RD (ontological-category, givenness, gender, etc.), this method performs two key functions:  
+1. **Pointer inversion**: it crawls the SemSpec and finds modifiers, such as adjectives or prepositional-phrases, that point to a given RD, and then incorporates this information into an objectDescriptor.  
+2. **Referent resolution**: in the case of a pronoun or one-anaphora, the Core Specializer searches through its stack of previous referents, and attempts to unify the current objectDescriptor with a previous referent.
 
 
 [**`specialize_fragment(self, fs)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
