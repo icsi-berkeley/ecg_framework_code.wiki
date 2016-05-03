@@ -96,7 +96,7 @@ The Core Specializer uses [n-tuple templates](https://github.com/icsi-berkeley/f
 
 The Core Specializer file can be found [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py), and contains additional documentation on the methods.
 
-Below is a description of the most important methods in the CoreSpecializer, as well as a walkthrough of how an n-tuple for the sentence "John 
+Below is a description of the most important methods in the CoreSpecializer, as well as a walkthrough of how an n-tuple for the sentence "John saw the box.". ********
 
 ## Relevant methods
 
