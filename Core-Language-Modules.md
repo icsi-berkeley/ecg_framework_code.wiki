@@ -81,7 +81,7 @@ The grammars are found in the [ecg-grammars repository](https://github.com/icsi-
 
 # Core Specializer
 
-As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf)(Khayrallah, Trott, & Feldman 2015), the Specializer receives a SemSpec as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
+As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf) (Khayrallah, Trott, & Feldman 2015), the Specializer receives a SemSpec as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
 
 ![(Sample n-tuple for "John ran into the room")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/ntuple_example.png)
 
