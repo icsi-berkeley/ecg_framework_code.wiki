@@ -17,6 +17,9 @@ As a block box, the [language-side modules](https://github.com/icsi-berkeley/fra
 * Core Problem Solver
 
 ## Communication
+
+The Communication modules bridge the language and action sides of the system. Specifically, the n-tuple templates guide the Specializer in determining which information to extract from the SemSpec, and the Core-Agent/Transport modules establish a simple message-passing paradigm by which n-tuples can be communicated between agents. 
+
 * Transport  
 * Core Agent  
 * [N-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates)
