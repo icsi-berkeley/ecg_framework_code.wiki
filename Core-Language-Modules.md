@@ -2,6 +2,11 @@
 
 This documentation is intended to describe the function and implementation of the four primary language-side modules of the NLU system. As mentioned in the system overview, each of these "core" modules can be extended for a given domain, to fulfill any new tasks or requirements for an application. Hopefully, the language-side modules will not require too many changes; we foresee the primary **deltas** being new n-tuple templates for the Specializer, as well as new vocabulary and ontology items for the ECG Grammar. 
 
+* [Core UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent)
+* [ECG Analyzer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#ecg-analyzer)
+* [Core ECG Grammar](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ecg-grammar)
+* [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-specializer)
+
 # Core UI-Agent
 
 The Core UI-Agent ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/user_agent.py)) modulates input/output interactions with the user. The UI-Agent receives text/speech as input, and produces an n-tuple as output, which it sends to a Problem Solver. Like the Core Problem Solver, the UI-Agent subclasses the Core-Agent module ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/core_agent.py)), declaring a channel name and subscribing to the "ProblemSolver" channel. This is how a line of communication is established between the language and action sides of the system.
