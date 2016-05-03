@@ -58,14 +58,14 @@ Since the ECG Analyzer is written in Java, our system runs this via Jython on a 
 
 ## Relevant methods
 
-**`parse(self, sentence)`**
+[**`parse(self, sentence)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py#L94-122)
 
 This returns a dictionary containing:  
 1. _'parse'_: a list of potential parses, which are simplified versions of the SemSpec feature-structure  
 2. _'costs'_: the unification cost for each of the above parses  
 3. _'spans'_: the constructional spans, which can be used for coreference resolution  
 
-**`issubtype(self, typsystem, child, parent`**
+[**`issubtype(self, typsystem, child, parent`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py#L145-152)
 
 This returns a boolean if CHILD is a subtype of PARENT in the given TYPESYSTEM:
 
