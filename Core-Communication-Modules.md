@@ -23,6 +23,18 @@ The _federation_ is an important attribute, since it helps avoid potential name 
 
 `export $ECG_FED=FED1`
 
+Optionally, the user can also designate a log-file and a log-level, in which to log errors or messages.
+
+## Relevant methods
+
+[**`read_templates(self, filename)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/core_agent.py#L30-52)
+
+This method reads in a JSON file from the given _filename_, and returns an OrderedDict of templates. Since a user can specify an inheritance hierarchy for templates, this method also updates a "child" with the key/value pairs of its "parent", unless a particular key/value pair is overridden. If a specified parent does not exist, the method raises a _TemplateException_, which should cause the program to quit (as this is almost certainly an error).
+
+[**`callback(self, ntuple)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/core_agent.py#L87-88)
+
+Whenever a CoreAgent subscribes to a particular channel, it passes in a _callback_ method, which is called whenever the CoreAgent receives an n-tuple from that channel name. The CoreAgent defines a simple _callback_ method, which just prints out the received n-tuple. Both the UI-Agent and Problem Solver override this _callback_ method as part of their default behavior. Additional callbacks can be written for different purposes, and to subscribe to different channels. 
+
 # N-tuple Templates
 
 N-tuple templates serve two primary functions in our system:
