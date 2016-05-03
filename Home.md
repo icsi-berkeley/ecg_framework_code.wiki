@@ -8,10 +8,10 @@ These modules can be divided into three categories: language-side, action-side, 
 
 As a block box, the [language-side modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules) receive text/speech as input, and output an n-tuple. More specifically, a user types or speaks a statement, which is interpreted by a parser called the ECG Analyzer (Bryant 2008). This parser uses a grammar we’ve developed (called Embodied Construction Grammar) which incorporates theories/representations from linguistics, and outputs a Semantic Specification (SemSpec). The Specializer crawls the SemSpec data structure, extracting relevant information for a given task, and produces an n-tuple. 
 
-* Core UI-Agent 
-* Core Specializer
-* ECG Analyzer
-* Core ECG Grammar
+* [Core UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent)
+* [ECG Analyzer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#ecg-analyzer)
+* [Core ECG Grammar](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ecg-grammar)
+* [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-specializer)
 
 ## Action-side
 * Core Problem Solver
