@@ -14,6 +14,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 3. The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.  
 
+
 # ECG Analyzer
 
 
