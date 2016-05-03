@@ -1,6 +1,6 @@
 ![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/language_side.png)
 
-This documentation is intended to describe the function and implementation of the four primary language-side components of the NLU system. 
+This documentation is intended to describe the function and implementation of the four primary language-side components of the NLU system. As mentioned in the system overview, each of these "core" components  
 
 # Core UI-Agent
 
@@ -11,7 +11,9 @@ Internally, the process of producing an n-tuple from text input consists of seve
 
 1. First, the text is input to the [ECG Analyzer](#ecg-analyzer). In the current implementation, this runs via Jython on a local server, and the UI-Agent connects to it through a proxy Analyzer.   
 2. The ECG Analyzer uses an [ECG Grammar](#core-ecg-grammar) to parse the text input, and outputs a syntactic and semantic analysis (SemSpec).  
-3. The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.    
+3. The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.   
+
+Importantly, the Core UI-Agent 
 
 
 # ECG Analyzer
@@ -19,6 +21,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 The ECG Analyzer ([Bryant 2008](http://www1.icsi.berkeley.edu/~jbryant/bryantdissertation.pdf))
 
 # Core ECG Grammar
+
 
 
 # Core Specializer
