@@ -1,4 +1,4 @@
-The [framework_code](https://github.com/icsi-berkeley/framework_code) repository contains code for the core components of the general NLU system.  
+The [framework_code](https://github.com/icsi-berkeley/framework_code) repository contains code for the core components of the general NLU system. These components are all modular, and implemented to facilitate easy retargeting of the system to new application domains. 
 
 ![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/diagram.png)
 
