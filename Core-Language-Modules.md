@@ -12,7 +12,7 @@ Internally, the process of producing an n-tuple from text input consists of seve
 2. The ECG Analyzer uses an [ECG Grammar](#core-ecg-grammar) to parse the text input, and outputs a syntactic and semantic analysis (SemSpec).  
 3. The UI-Agent then feeds the SemSpec to the [Core Specializer](#core-specializer), which uses n-tuple templates to determine which information from the SemSpec is relevant for a given application domain.   
 
-### Relevant Methods
+## Relevant Methods
 
 **`output_stream(self, tag, message)`**
 
@@ -56,7 +56,7 @@ In terms of the underlying theory, this SemSpec contains the parameters to produ
 
 Since the ECG Analyzer is written in Java, our system runs this via Jython on a local server, using a customized Analyzer class ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py)). 
 
-### Relevant methods
+## Relevant methods
 
 **`parse(self, sentence)`**
 
@@ -83,14 +83,15 @@ The grammars are found in the [ecg-grammars repository](https://github.com/icsi-
 
 As described [here](https://www.icsi.berkeley.edu/pubs/ai/naturallanguage15.pdf) (Khayrallah, Trott, & Feldman 2015), the Specializer receives a SemSpec as input and produces an n-tuple as output. An n-tuple contains task-specific semantic information, is focused around action specifications (e.g., move, push, etc.) and their parameters, and functions as a shared communication language between all agents in our Natural Language Understanding system. In terms of implementation, n-tuples are JSON structures mapping shared keys to values.
 
-Below is a sample n-tuple for the sentence "John ran to the store".
-
-![(Sample n-tuple for "John ran to the store")](https://github.com/icsi-berkeley/framework_code/blob/master/docs/ntuple_img.png)
-
 The Core Specializer uses [n-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to determine which aspects of the SemSpec to extract. More information about the actual design of n-tuple templates can be found on the page describing the [Core Communication Modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules). This section is dedicated to describing the process by which the Core Specializer produces an n-tuple, and the methods used to do this.
 
 The Core Specializer file can be found [here](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/analyzer.py), and contains additional documentation on the methods.
 
+## Relevant methods
+
+**`specialize(self, fs)`**
+
+This is a bound (class) method that takes a Feature-Structure (SemSpec) _fs _as input, and outputs an n-tuple. 
 
 
 
