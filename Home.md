@@ -1,12 +1,12 @@
-The [framework_code](https://github.com/icsi-berkeley/framework_code) repository contains code for the core components of the general NLU system. These components are all modular, and implemented to facilitate easy retargeting of the system to new application domains. 
+The [framework_code](https://github.com/icsi-berkeley/framework_code) repository contains code for the core modules of the general NLU system. These modules are all implemented to facilitate easy retargeting of the system to new application domains. On their own, the core modules function as an integrated starter application.
 
 ![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/diagram.png)
 
-These components can be divided into three categories: language-side, action-side, and communication.
+These modules can be divided into three categories: language-side, action-side, and communication.
 
 ## Language-side
 
-As a block box, the [language-side components](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Components) receive text/speech as input, and output an n-tuple. More specifically, a user types or speaks a statement, which is interpreted by a parser called the ECG Analyzer (Bryant 2008). This parser uses a grammar we’ve developed (called Embodied Construction Grammar) which incorporates theories/representations from linguistics, and outputs a Semantic Specification (SemSpec). The Specializer crawls the SemSpec data structure, extracting relevant information for a given task, and produces an n-tuple. 
+As a block box, the [language-side modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules) receive text/speech as input, and output an n-tuple. More specifically, a user types or speaks a statement, which is interpreted by a parser called the ECG Analyzer (Bryant 2008). This parser uses a grammar we’ve developed (called Embodied Construction Grammar) which incorporates theories/representations from linguistics, and outputs a Semantic Specification (SemSpec). The Specializer crawls the SemSpec data structure, extracting relevant information for a given task, and produces an n-tuple. 
 
 * Core UI-Agent 
 * Core Specializer
