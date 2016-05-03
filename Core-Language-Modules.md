@@ -100,6 +100,18 @@ This is a bound (class) method that takes a SemSpec or "Feature-Structure" (fs) 
 
 First, the Core Specializer checks whether the SemSpec is an utterance with discourse information; if it's not (e.g., a sentence fragment like "the red box"), the Specializer calls _specialize_fragment_ (see below), and produces a fragmented n-tuple.
 
+Otherwise, the Specializer identifies the "mood" of the utterance using Discourse information (e.g., "Declarative", "Imperative", etc.), identifies the corresponding [mood template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#mood-templates), then routes the "content" of the utterance to the _specialize_event_ method.
+
+[**`specialize_event(self, content)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L136-147)
+
+This takes in an EventDescriptor as input, and produces an n-tuple describing that event. Again, this consists of multiple component steps, but at the highest level, the method identifies the corresponding template for the type of EventDescriptor using the [event templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#event-templates). In most cases, this is a normal EventDescriptor, but in the case of conditional statements, it is a "ConditionalED". 
+
+Then, for each key/value pairing in the event template, the Core Specializer calls _fill_value_ to fill in the template. 
+
+[**`fill_value(self, key, value, input_schema)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L268-310)
+
+This is one of the most important methods in the Core Specializer, since it defines procedures by which the declarative templates can guide the Specializer's actions. 
+
 [**`specialize_fragment(self, fs)`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
 
 This specializes the SemSpec for a sentence fragment, such as "the red one", or another non-discourse utterance. The Core Specializer has procedures built in for the majority of the potential meanings in the core grammar. However, system integrators might want to subclass the Core-Specializer and extend this method to cover domain-specific meanings as well.
