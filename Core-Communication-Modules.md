@@ -2,6 +2,14 @@
 
 The [language](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules) and action modules are bridged by shared action protocols we call n-tuples. Both the Problem Solver and Specializer have access to n-tuple templates, which are JSON structures oriented towards particular tasks, action, and information retrieval. The Specializer uses information from the SemSpec to fill in a template; the filled-in template is called an n-tuple. This is then transported over a network to the Problem Solver.
 
+# Transport
+
+See the [Transport documentation](https://github.com/icsi-berkeley/framework_code/wiki/Transport-Documentation) for more information. 
+
+# Core Agent
+
+The [Core Agent](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/core_agent.py)
+
 # N-tuple Templates
 
 N-tuple templates serve two primary functions in our system:
