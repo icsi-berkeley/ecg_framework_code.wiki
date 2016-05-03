@@ -133,7 +133,11 @@ If the key is "protagonist", and the value is the dictionary...
 
 ###[`fill_parameters(self, eventProcess)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L208-231)
 
-This method identifies the corresponding [parameter template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#parameter-templates)
+This method identifies the corresponding [parameter template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#parameter-templates) for the input _eventProcess_. Typically, these describe subtypes of the "Process" schema, but parameter templates can also be used for other schema families. If no corresponding template is found, a parent schema/template (such as "Process" for "MotionPath") is used.
+
+The method then accomplishes two primary tasks:  .
+1. **Fills in template**: For each item in the template, the method calls _fill_value_ (above).  
+2. **Inverts pointers**: Additionally, the method also searches for modifiers of the _eventProcess_, such as adverbs or prepositional phrases (like "he ran for 2 hours"), inverts these pointers, and incorporates that information into the resulting n-tuple.
 
 ###[`get_objectDescriptor(self, item, resolving=False)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L455-491)
 
