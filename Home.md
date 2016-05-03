@@ -17,9 +17,9 @@ As a block box, the [language-side modules](https://github.com/icsi-berkeley/fra
 * Core Problem Solver
 
 ## Communication
-* Transport
-* Core Agent
-* N-tuple templates
+* Transport  
+* Core Agent  
+* N-tuple templates  
 
 
 
