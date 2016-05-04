@@ -10,6 +10,20 @@ Importantly, the Core Problem Solver subclasses the [Core-Agent](https://github.
 
 The Core Problem Solver does define a clean system by which n-tuples are received, unpacked, and routed -- the unpacking of an n-tuple mirrors its compositional construction. This routing can be seen as a series of dispatches, as the solver recursively unpacks the n-tuple. 
 
+## World/Situation Model
+
+A crucial aspect of the Problem Solver is an internal world model. This world model is formed using both data from the application (vision, "event information", etc.) and from linguistic input (the user making assertions about world states). 
+
+The Core Problem Solver doesn't have an actualized world model, since there's no underlying application or world to model, but it does define an attribute in its initialization:
+
+`self.world = []`
+
+... As well as a method for updating this world model:
+
+[update_world(self, discovered=[])(https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L111-113)
+
+This method adds discovered items to the world model. Of course, both this method and the attribute should be extended or overridden for a given application. 
+
 ## Key methods
 
 ### [callback(self, ntuple)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L66-67)
