@@ -67,6 +67,14 @@ Of course, the contents of the condition/conclusion/alternative roles will also 
 
 ## Parameter Templates
 
-These templates ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/parameter_templates.json)) correspond roughly to Process schemas in ECG, though importantly, non-Process schemas can be described here, such as schemas/frames for concepts like Possession or Spatial-Relations. 
+These templates ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/parameter_templates.json)) correspond roughly to Process schemas in ECG, though importantly, non-Process schemas can be described here, such as schemas/frames for concepts like Possession or Spatial-Relations. For each entry in a parameter template, such as the Core Specializer calls _fill_value_.
+
+A simple example is the ["Perception" template](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/parameter_templates.json#L55-57), which is used for sentences like "John saw the house." Here, we see that it inherits all the roles from ["Process"](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/parameter_templates.json#108-111), and adds a role for _content_ (e.g., the object of perception).
 
 ## Descriptor Templates
+
+These templates are ways of describing referents, locations, etc., so that the Problem Solver can identify the actual referent. Language is always under-specified, and the “meaning” of a SemSpec is only realized through context and simulation. While the Specializer can identify that the human was referring to “the box”, it has no way of knowing which box the human is referring to; this is the Problem Solver’s job.
+
+For example, an object-descriptor includes information from the RD schema (such as ontological-category, gender, number, etc.), but also includes information encoded elsewhere in the SemSpec, such as in a Modification schema.
+
+See the documentation on the [get_objectDescriptor method](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#get_objectdescriptorself-item-resolvingfalse) for more information.
