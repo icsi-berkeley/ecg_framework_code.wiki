@@ -1,6 +1,6 @@
 * [Transport](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#transport)
 * [Core Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#core-agent)
-* [N-tuple Templates(https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates)
+* [N-tuple Templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#n-tuple-templates)
 
 ![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/communication_modules.png)
 
