@@ -63,6 +63,10 @@ The portions of the sentence would map roughly as follows:
 `complexKind: conditional`  
 `conditionalValue: bounded`
 
+Of course, the contents of the condition/conclusion/alternative roles will also be encoded via n-tuples, using the _parameter templates_ (see below). 
+
 ## Parameter Templates
+
+These templates ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/parameter_templates.json)) correspond roughly to Process schemas in ECG, though importantly, non-Process schemas can be described here, such as schemas/frames for concepts like Possession or Spatial-Relations. 
 
 ## Descriptor Templates
