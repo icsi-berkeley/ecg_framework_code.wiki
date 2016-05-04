@@ -70,7 +70,32 @@ For example, "the red box" might output an objectDescriptor that resembles the f
 
 This specializes the SemSpec for a sentence fragment, such as "the red one", or another non-discourse utterance. The Core Specializer has procedures built in for the majority of the potential meanings in the core grammar. However, system integrators might want to subclass the Core-Specializer and extend this method to cover domain-specific meanings as well.
 
-# Resolving Other Semantic Incompatibilities 
+# Other Core Features
+
+The Core Specializer is also fitted with several other important features, which aid in n-tuple building, and are generalizable across domains.
+
+## Coreference Resolution
+
+As mentioned above, the Core Specializer is able to handle basic coreferent resolution, both within and across utterances. The latter is particularly important for dialog systems with an autonomous agent, in which the human user shouldn't have to repeat the full description of an object with every reference.
+
+### Key methods
+
+[**`resolve_referents(self, item, antecedents=None, actionary=None, pred=None`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/specializer_utils.py#L210-221)
+
+Takes in an object-descriptor (ITEM) with a referent of "antecedent". If no other arguments are passed, the Core Specializer uses, by default, it's field attribute __stacked_, which is a stack of object-descriptors. Alternatively, the user can pass in a list, as is the case when the referent is "addressee" (e.g., "you"); a separate stack of _addressees_ is also maintained, for simple discourse analysis.
+
+Recovering the referent consists of several steps:
+1. Pop the most recent referent from the _stacked list.
+2. Check if this new referent is compatible with the pronoun using the compatible_referents(self, pronoun, ref) method.
+3. (Optional) Check if this new referent is compatible with the ACTIONARY passed in.
+4. If the referent is compatible, clean the object descriptor and return it.
+5. Else, repeats steps 1-4 until a compatible referent is found. If no referent is found, return the descriptor for the original pronoun – it’s possible the Problem Solver could find a referent down the line.
+
+[**`compatible_referents(self, pronoun, ref`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/specializer_utils.py#L237-242)
+
+This returns True if PRONOUN and REF are compatible, and False if not. Two object-descriptors are compatible if all of their key/value pairs are compatible in the language ontology (excepting the "referent" value).
+
+## Resolving Semantic Incompatibilities 
 
 The Core Specializer also resolves certain semantic incompatibilities that the ECG Analyzer is unable to eliminate. Hypothetically, an ECG Grammar could be devised to eliminate these issues, but previous attempts have resulted in overly complex grammars that lose much of the compositionality that makes ECG so powerful. 
 
