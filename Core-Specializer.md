@@ -85,11 +85,11 @@ As mentioned above, the Core Specializer is able to handle basic coreferent reso
 Takes in an object-descriptor (ITEM) with a referent of "antecedent". If no other arguments are passed, the Core Specializer uses, by default, it's field attribute __stacked_, which is a stack of object-descriptors. Alternatively, the user can pass in a list, as is the case when the referent is "addressee" (e.g., "you"); a separate stack of _addressees_ is also maintained, for simple discourse analysis.
 
 Recovering the referent consists of several steps:
-1. Pop the most recent referent from the _stacked list.
-2. Check if this new referent is compatible with the pronoun using the compatible_referents(self, pronoun, ref) method.
-3. (Optional) Check if this new referent is compatible with the ACTIONARY passed in.
-4. If the referent is compatible, clean the object descriptor and return it.
-5. Else, repeats steps 1-4 until a compatible referent is found. If no referent is found, return the descriptor for the original pronoun – it’s possible the Problem Solver could find a referent down the line.
+1. Pop the most recent referent from the _stacked list.  
+2. Check if this new referent is compatible with the pronoun using the compatible_referents(self, pronoun, ref) method.  
+3. (Optional) Check if this new referent is compatible with the ACTIONARY passed in.  
+4. If the referent is compatible, clean the object descriptor and return it.  
+5. Else, repeats steps 1-4 until a compatible referent is found. If no referent is found, return the descriptor for the original pronoun – it’s possible the Problem Solver could find a referent down the line.  
 
 [**`compatible_referents(self, pronoun, ref`**](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/specializer_utils.py#L237-242)
 
