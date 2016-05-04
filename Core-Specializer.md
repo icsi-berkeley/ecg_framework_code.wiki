@@ -51,6 +51,8 @@ If the key is "protagonist", and the value is the dictionary...
 
 ...the CoreSpecializer knows to the call the _get_objectDescriptor_ method (see below) on the contents of the _protagonist_ role.
 
+**Note**: More information about the declarative procedures can be found in documentation about the [n-tuple templates](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#template-guidelines).
+
 
 ###[`fill_parameters(self, eventProcess)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L208-231)
 
