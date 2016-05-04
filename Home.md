@@ -14,11 +14,14 @@ As a block box, the [language-side modules](https://github.com/icsi-berkeley/fra
 * [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer)
 
 ## Action-side
-* Core Problem Solver
+
+The [action-side modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules) currently just includes the Core Problem Solver. 
+
+* [Core Problem Solver](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules#problem-solver)
 
 ## Communication
 
-The Communication modules bridge the language and action sides of the system. Specifically, the n-tuple templates guide the Specializer in determining which information to extract from the SemSpec, and the Core-Agent/Transport modules establish a simple message-passing paradigm [by which n-tuples can be communicated between agents](ftp://ftp.icsi.berkeley.edu/pub/feldman/AI-HRI.pdf) (Trott, Appriou, Feldman, & Janin, 2015). 
+The [Communication modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules) bridge the language and action sides of the system. Specifically, the n-tuple templates guide the Specializer in determining which information to extract from the SemSpec, and the Core-Agent/Transport modules establish a simple message-passing paradigm [by which n-tuples can be communicated between agents](ftp://ftp.icsi.berkeley.edu/pub/feldman/AI-HRI.pdf) (Trott, Appriou, Feldman, & Janin, 2015). 
 
 * [Transport](https://github.com/icsi-berkeley/framework_code/wiki/Transport-Documentation)
 * [Core Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#core-agent) 
