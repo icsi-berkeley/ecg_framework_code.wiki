@@ -108,7 +108,7 @@ This returns True if PRONOUN and REF are compatible, and False if not. Two objec
 
 The Core Specializer also resolves certain semantic incompatibilities that the ECG Analyzer is unable to eliminate. Hypothetically, an ECG Grammar could be devised to eliminate these issues, but previous attempts have resulted in overly complex grammars that lose much of the compositionality that makes ECG so powerful. 
 
-## Properties and Predication 
+### Properties and Predication 
 
 Thus far, these incompatibilities have concerned the relations between subjects and their predication. Consider the following sentences:
 
