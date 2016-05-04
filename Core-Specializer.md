@@ -1,6 +1,6 @@
-* [Overview]
+* [Overview](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#overview)
 * [Key Methods](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#relevant-methods)
-* [Other core Features(https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#other-core-features)
+* [Other core Features](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#other-core-features)
 
 
 ***
