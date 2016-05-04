@@ -75,6 +75,6 @@ A simple example is the ["Perception" template](https://github.com/icsi-berkeley
 
 These templates are ways of describing referents, locations, etc., so that the Problem Solver can identify the actual referent. Language is always under-specified, and the “meaning” of a SemSpec is only realized through context and simulation. While the Specializer can identify that the human was referring to “the box”, it has no way of knowing which box the human is referring to; this is the Problem Solver’s job.
 
-For example, an object-descriptor includes information from the RD schema (such as ontological-category, gender, number, etc.), but also includes information encoded elsewhere in the SemSpec, such as in a Modification schema.
+For example, an object-descriptor includes information from the RD schema (such as ontological-category, gender, number, etc.), but also includes information encoded elsewhere in the SemSpec, such as in a Modification schema. The [template](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/descriptors.json# 3-23) defines the list of RD entries to include, as well as a list of acceptable pointers or modifiers of that RD to incorporate into the descriptor.
 
 See the documentation on the [get_objectDescriptor method](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#get_objectdescriptorself-item-resolvingfalse) for more information.
