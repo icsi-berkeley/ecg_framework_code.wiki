@@ -72,7 +72,27 @@ This method takes in an n-tuple representing a serial process (e.g., "push the b
 **Note**: The grammar also encodes serial processes recursively, so one of the component processes could also be a serial process. The Solver handles this by calling _route_action_ on both processes in order, which will detect whether one or both of the processes is also a serial process (see above).
 
 
+### [respond_to_query(self, message)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L82-84)
 
+Sends an n-tuple containing _message_ back to the UI-Agent's address, tagged as a _response_ to a query.
+
+### [identification_failure(self, message)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L78-80)
+
+Sends an n-tuple containing _message_ back to the UI-Agent's address, tagged as an _id_failure_, e.g.:
+
+`Sorry, I don't know what you mean by 'the blue box'.` 
+
+### [request_clarification(self, ntuple, message)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L73-76)
+
+Sends an n-tuple back to the UI-Agent's address, containing both a _message_ requesting clarification, as well as the ambiguous n-tuple; the ambiguous part of the n-tuple should be tagged with a _*_. The message might resemble:
+
+`which red box?`
+
+### [return_error_descriptor(self, message)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L86-88)
+
+Sends an n-tuple back to the UI-Agent's address, containing a _message_ tagged as an "error_descriptor". The UI-Agent for a given domain might have special procedures for cases in which the Problem Solver could not solve the problem presented to it. In the Core UI-Agent, it simply prints the message to the screen:
+
+`FED1_ProblemSolver: I cannot push 'the blue box' because I don't have enough fuel.`
 
 ## Synchronous vs. Asynchronous N-tuple Passing
 
