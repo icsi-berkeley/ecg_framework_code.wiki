@@ -48,7 +48,20 @@ N-tuple templates serve two primary functions in our system:
 
 ## Mood Templates
 
+These are high level templates ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/mood_templates.json)), which map the “mood” of a SemSpec onto a given template. The mood corresponds to a given predicate_type. 
+
+For example, a Yes/No question like "is the green box near the blue box?" will match to the ["yn_question" template](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/mood_templates.json#L17-21).
+
 ## Event Templates
+
+These are also high level templates ([file](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/event_templates.json)), which correspond roughly to the Event-Descriptor schemas in ECG. They include event-features (such as modality information like “can”, temporal information like duration and telicity, and whether or not an event is negated), as well as other embedded templates, which are either Parameter Templates, Descriptor Templates, or more event templates. For example, a conditional command like “Robot1, if the box near the green box is red, push it south, otherwise push it north!” would correspond to the [conditional EventDescriptor template](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/event_templates.json#L3-8)
+
+The portions of the sentence would map roughly as follows:  
+`condition: {the box near the green box is red}`  
+`conclusion: {push it south}`  
+`alternative: {push it north}`  
+`complexKind: conditional`  
+`conditionalValue: bounded`
 
 ## Parameter Templates
 
