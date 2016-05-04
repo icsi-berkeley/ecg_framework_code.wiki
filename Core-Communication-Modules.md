@@ -83,6 +83,12 @@ See the documentation on the [get_objectDescriptor method](https://github.com/ic
 
 The Core Specializer uses the [fill_value method](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#fill_valueself-key-value-input_schema) to fill a particular entry in a template. By default, there are several types of declarative instructions that the Core Specializer can already handle. These template _types_ should be general enough so that _fill_value_ doesn't need to be overridden, though new templates themselves will certainly be needed in new applications.
 
+**Note**: A template can subclass another template using the formalism:
+
+`parents: ['PARENT1', 'PARENT2', ...]`
+
+All of the key/value pairs from each parent are added, in order, to the child template, unless that key already exists in the child. If a named parent does not exist, an exception is thrown. 
+
 ### Methods
 
 `state: {method: get_state}`
