@@ -78,3 +78,57 @@ These templates are ways of describing referents, locations, etc., so that the P
 For example, an object-descriptor includes information from the RD schema (such as ontological-category, gender, number, etc.), but also includes information encoded elsewhere in the SemSpec, such as in a Modification schema. The [template](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/descriptors.json# 3-23) defines the list of RD entries to include, as well as a list of acceptable pointers or modifiers of that RD to incorporate into the descriptor.
 
 See the documentation on the [get_objectDescriptor method](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#get_objectdescriptorself-item-resolvingfalse) for more information.
+
+## Template Guidelines
+
+The Core Specializer uses the [fill_value method](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer#fill_valueself-key-value-input_schema) to fill a particular entry in a template. By default, there are several types of declarative instructions that the Core Specializer can already handle. These template _types_ should be general enough so that _fill_value_ doesn't need to be overridden, though new templates themselves will certainly be needed in new applications.
+
+### Methods
+
+`state: {method: get_state}`
+
+This calls the _get_state_ method on the contents of the _state_ role. More generally, this is expressed as:
+
+`{ROLE}: {method: {METHOD_NAME}}`
+
+### Descriptors
+
+`protagonist: {descriptor: objectDescriptor}`
+
+This calls the _get_objectDescriptor_ method on the contents of the _protagonist_ role. More generally, this is expressed as:
+
+`{ROLE}: {descriptor: {DESCRIPTOR_TYPE}}`
+
+**Note**: One nice thing about the descriptor procedure is that new descriptors can be defined (e.g., "robotDescriptor"), without changing the _fill_value_ method; the user would just have to define a new method, called _get_robotDescriptor_.
+
+**Note 2**: Additionally, "default" values can be added to a descriptor, e.g.:
+
+`protagonist: {descriptor: objectDescriptor, default: {type: robot}}`
+
+If no information is found from the SemSpec, the default value is used.
+
+### Parameters
+
+`eventProcess: {parameters: eventProcess}`
+
+This calls the _fill_parameters_ method on the "eventProcess" role. This allows the Core-Specializer to represent the compositionality and nesting that is present in the SemSpec. More generally:
+
+`ROLE: {parameters: {ROLE}}`
+
+### Events
+
+`condition: {eventDescription: condition}`
+
+This calls the _specialize_event_ method on the "condition" role. Again, this allows the Core-Specializer to represent the compositionality and nesting that is present in the SemSpec. More generally:
+
+`ROLE: {eventDescription: {ROLE}}`
+
+### Values / Fillers
+
+`actionary: actionary`
+
+Finally, the Core Specializer can simply extract the _type_ or _value_ of a role. This is usually the _ontology value_ (e.g., _@run_), but it can also include Strings ("Declarative") or scalar-values (.5).
+
+More generally, this is expressed as:
+
+`ROLE: ROLE`
