@@ -75,6 +75,22 @@ For example, "the red box" might output an objectDescriptor that resembles the f
 `givenness: uniquelyIdentifiable`  
 ` number: singular}`
 
+###[`get_locationDescriptor(self, goal)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/specializer_utils.py#L128-153)
+
+This method is actually from the _UtilitySpecializer_, which defines several utility methods necessary for the Core Specializer (including the coreference resolution methods seen below).
+
+In this "core" version, the method returns the type of spatial relation expressed by the semantics in the utterance, e.g. "near" or "in". If the action-side has built-in or embodied notions of spatial relations, then more detailed information from the SemSpec could theoretically be passed, besides a String representing the relation. 
+
+These are often used in conjunction with objectDescriptors, such as "the box near the green box". Below is a simplified version of the objectDescriptor for that description.
+
+`{type: box`  
+`givenness: uniquelyIdentifiable`  
+` locationDescriptor: {`   
+`    relation: near`    
+`    objectDescriptor: {`  
+`        type: box`  
+`        color: green}}}`
+
 ###[`specialize_fragment(self, fs)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L70-91)
 
 This specializes the SemSpec for a sentence fragment, such as "the red one", or another non-discourse utterance. The Core Specializer has procedures built in for the majority of the potential meanings in the core grammar. However, system integrators might want to subclass the Core-Specializer and extend this method to cover domain-specific meanings as well.
