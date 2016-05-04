@@ -12,7 +12,7 @@ The Core Problem Solver does define a clean system by which n-tuples are receive
 
 ## World/Situation Model
 
-A crucial aspect of the Problem Solver is an internal world model. This world model is formed using both data from the application (vision, "event information", etc.) and from linguistic input (the user making assertions about world states). This model is used to locate the referents of described objects, plan actions, and carry out tasks. 
+A crucial aspect of the Problem Solver is an internal world model. This world model is formed using both data from the application (vision, "event information", etc.) and from linguistic input (the user making assertions about world states). The model is used to locate the referents of described objects, plan actions, and carry out tasks. 
 
 The Core Problem Solver doesn't have an actualized world model, since there's no underlying application or world to model, but it does define an attribute in its initialization:
 
