@@ -15,7 +15,7 @@ As a block box, the [language-side modules](https://github.com/icsi-berkeley/fra
 
 ## Action-side
 
-The [action-side modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules) currently just includes the Core Problem Solver. 
+The [action-side modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules) currently just include the Core Problem Solver. The action-side receives n-tuples from the language-side and carries out the specified task, which includes answering queries, executing commands, or modeling world states.
 
 * [Core Problem Solver](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules#problem-solver)
 
