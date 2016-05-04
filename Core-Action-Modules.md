@@ -8,13 +8,70 @@ Importantly, the Core Problem Solver subclasses the [Core-Agent](https://github.
 
 `python core_solver.py ProblemSolver`
 
-The Core Problem Solver does define a clean system by which n-tuples are received, unpacked, and routed -- the unpacking of an n-tuple mirrors its compositional construction.
+The Core Problem Solver does define a clean system by which n-tuples are received, unpacked, and routed -- the unpacking of an n-tuple mirrors its compositional construction. This routing can be seen as a series of dispatches, as the solver recursively unpacks the n-tuple. 
 
 ## Key methods
 
 ### [callback(self, ntuple)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L66-67)
 
-This is the callback method that the Core Problem Solver uses when it receives methods from the UI-Agent. 
+This is the callback method that the Core Problem Solver uses when it receives methods from the UI-Agent. By default, the Core Problem Solver then calls _solve_ (see below).
+
+### [solve(self, ntuple)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L90-105)
+
+This is the main method that the Core Problem Solver defines, and the point at which the solver begins to recursively unpack the n-tuple. The outer wrapping of the n-tuple is a [mood template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#mood-templates), so the Problem Solver extracts the _predicate_type_ (e.g., "assertion", "command", etc.), and then dispatches the n-tuple using this _predicate_type_ (see below).
+
+### [solve_{predicate_type}(self, ntuple)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L115-116)
+
+The Core Problem Solver has five known predicate types (recall that these values are shared between the language and action sides via the shared ontology):
+* command
+* query
+* assertion
+* conditional_imperative
+* conditional_declarative
+
+In core, each of these corresponding methods simply prints out the n-tuple to the screen. In our robot application, however, the n-tuple is then unpacked and routed further (see below).
+
+_Note_: the bottom two predicate types (conditional_imperative and conditional_declarative) are reframings of the "command" and "assertion" predicate types, but the solution is necessarily distinct, because a condition must be evaluated (usually using the methods used in solving a yes/no query) before evaluating the command/assertion. 
+
+### [route_event(self, eventDescription, predicate)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L133-147)
+
+This method should be called by an implementation of _solve_{predicate_type}_, as seen above. It takes in a filled-in [event template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#event-templates), as well as a predicate type. 
+
+The method then extracts any available _event-features_ from the n-tuple, such as modality ("can"), duration ("for 2 hours"), or telicity ("bounded"), and sets them to a field attribute, for later use. Then, the Solver continues to unpack the n-tuple, sending the contents of this n-tuple's [parameter template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#parameter-templates) to the _route_action_ method.
+
+**Note**: Occasionally, _route_action_ will return a value, such as a message to be sent back to the UI-Agent, or an "error-descriptor" (in the case of an impossible command). In that case, this method handles sending back n-tuples to the UI-Agent.
+
+### [route_action(self, eventProcess, predicate)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L150-171)
+
+This method takes in the contents of a [parameter template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#parameter-templates), as well as a predicate type.
+
+Before inspecting the type of action specified, the Solver determines whether it's dealing with a particular type of "complex process" (such as a serial or causal process). In that case, the n-tuple is routed to the corresponding method (see _solve_serial_ below). 
+
+Otherwise, the Solver extracts the _actionary_ from the parameters, such as _@move_ or _@push_. It then finds the corresponding method to solve the parameters using the _actionary_ and the _predicate_type_, such as:
+
+`command_move(parameters)`  
+`query_move(parameters)`  
+`assertion_move(parameters`  
+
+The implementation of these methods is entirely application-dependent, but as a best-practice, the Robot Problem Solver uses a _get_{actionary}_info_ method, to avoid redundancies in each method:
+
+`get_move_info(parameters)`
+
+### [solve_serial(self, parameters, predicate)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L188-190)
+
+This method takes in an n-tuple representing a serial process (e.g., "push the blue box north, then push the green one south"), and solves the component processes in order ("process1", then "process2") by calling _route_action_. Ordering is specified by the grammar of the sentence, as seen below;
+
+`do X BEFORE doing Y`  
+`process1: X`  
+`process2: Y`
+
+`do X AFTER doing Y`
+`process: Y`  
+`process2: X`
+
+**Note**: The grammar also encodes serial processes recursively, so one of the component processes could also be a serial process. The Solver handles this by calling _route_action_ on both processes in order, which will detect whether one or both of the processes is also a serial process (see above).
+
+
 
 
 ## Synchronous vs. Asynchronous N-tuple Passing
