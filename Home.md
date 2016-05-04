@@ -11,7 +11,7 @@ As a block box, the [language-side modules](https://github.com/icsi-berkeley/fra
 * [Core UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent)
 * [ECG Analyzer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#ecg-analyzer)
 * [Core ECG Grammar](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ecg-grammar)
-* [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-specializer)
+* [Core Specializer](https://github.com/icsi-berkeley/framework_code/wiki/Core-Specializer)
 
 ## Action-side
 * Core Problem Solver
