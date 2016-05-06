@@ -53,7 +53,7 @@ fix it myself or try (again) to get the Pyre guy to fix it.
 # Communicating directly with a bridge server using C++ on Windows
 
 Since one of our application (StarCraft) uses C++, we've written a C++
-class that "fakes" the Transport functionality by communicating directly with
+class that "fakes" some of the Transport functionality by communicating directly with
 a bridge server.
 
 TransportBridge is a C++ class that communicates directly with the
@@ -61,7 +61,8 @@ Bridge Server in order to allow you to communicate with python
 Transports. It uses the library rapidjson (<http://rapidjson.org>) for
 JSON encoding and decoding. Note that TransportBridge uses a lower
 level protocol (known as Pyre) than Transport, so it's a bit more
-complicated to use.
+complicated to use. For example, unlike the python version, TransportBridge
+gets ALL events, not just the events that are directed at it.
 
 ## Example Usage:
 
@@ -77,7 +78,7 @@ complicated to use.
 
     // doc now contains a Pyre message from the BridgeServer.
 
-The only Pyre message you probably care about is `SHOUT`:
+You will receive ALL Pyre events on any of the local networks that communicate with the Bridge Server. Here's an example event:
 
     ["SHOUT", "chat1", "StarCraft", "message from chat1"]
 
@@ -85,7 +86,7 @@ This message means that chat1 sent a message to StarCraft, and the
 message was the simple string "message from chat1" (the message could
 itself be a json object).
 
-Since you probably don't care about other messages, you should do
+Since the only messages you probably care about are SHOUTs sent to yourself, you should do
 something like:
 
     if (!strcmp(doc[0].GetString(), "SHOUT") &&
