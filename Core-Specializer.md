@@ -62,7 +62,7 @@ The method then accomplishes two primary tasks:
 1. **Fills in template**: For each item in the template, the method calls _fill_value_ (above).  
 2. **Inverts pointers**: Additionally, the method also searches for modifiers of the _eventProcess_, such as adverbs or prepositional phrases (like "he ran for 2 hours"), inverts these pointers, and incorporates that information into the resulting n-tuple.
 
-###[`get_objectDescriptor(self, item, resolving=False)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L455-491)
+###[`get_objectDescriptor(self, item, resolving=False)`](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/language/core_specializer.py#L462-501)
 
 This method identifies the corresponding [descriptor template](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules#descriptor-templates) (in this case, the objectDescriptor template). In our system, _objectDescriptors_ are general descriptions of referents in the SemSpec (an "RD", or "Referent Descriptor"). The Core Specializer has no world model, so it can't actually determine a real-world referent, but it can package the information in a simple, accessible way, so that the Problem Solver _can_ determine the real-world referent (or, in some cases, request clarification).
 
