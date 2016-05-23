@@ -31,7 +31,7 @@ If all goes well, you should see the following lines on Terminal:
 
 # Visualizing N-tuples
 
-If you're only interested in visualizing n-tuples, and not performing a "smoke test" of the system's end-to-end communication, you can run a debugging tool called the `ntuple_visualizer`. Once the ECG Analyzer is running, open up a new Terminal tab in the same directory, then run:
+If you're only interested in visualizing n-tuples, and not performing a "smoke test" of the system's end-to-end communication, you can run a debugging tool called the `N-tuple Visualizer`. Once the ECG Analyzer is running, open up a new Terminal tab in the same directory, then run:
 
 `./ntuples.sh`
 
