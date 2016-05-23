@@ -23,3 +23,8 @@ The ECG Analyzer can be run with Python via Jython. The `analyzer.sh` script run
 OR  
 `./analyzer.sh`
 
+If all goes well, you should see the following lines on Terminal:
+
+`Jython {information about your Jython installation)`  
+`[Java HotSpot(TM) 64-Bit Server VM (Oracle Corporation)]`  
+`Analyzer ready...`
