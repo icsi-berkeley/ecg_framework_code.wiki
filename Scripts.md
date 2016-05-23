@@ -1,2 +1,20 @@
 Although the [framework_code repository](https://github.com/icsi-berkeley/framework_code) is not linked to any particular application, users can still run the integrated system, with the only "action" being the Problem Solver printing out n-tuples. 
 
+# System Requirements
+
+* Python (versions 2.7 and up should work)
+* Pyre, port of Lyre: unzip `ecg-package.tar.gz` and follow the instructions in INSTALL
+* [Jython](http://www.jython.org)
+* [ecg-grammars](https://github.com/icsi-berkeley/ecg-grammars)
+     * **Note**: the `analyzer.sh` script assumes this is installed in the same directory as `framework_code`
+* [Six](https://pypi.python.org/pypi/six)
+
+**Note**: Once you clone the repository, you'll also want to set your `PYTHONPATH` in your `bash_profile` to point to:
+
+`{INSTALL_PATH}`/framework_code/src/main
+
+
+# Running the Analyzer
+
+The ECG Analyzer can be run with Python via Jython
+
