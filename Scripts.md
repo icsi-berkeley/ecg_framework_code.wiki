@@ -3,7 +3,7 @@ Although the [framework_code repository](https://github.com/icsi-berkeley/framew
 # System Requirements
 
 * [Python (versions 2.7 and up should work)](https://www.python.org/)
-* Pyre, port of Zyre: unzip `ecg-package.tar.gz` and follow the instructions in INSTALL
+* [Pyre](https://github.com/zeromq/pyre), a python port of [Zyre](https://github.com/zeromq/zyre): unzip `ecg-package.tar.gz` and follow the instructions in INSTALL
 * [Jython](http://www.jython.org)
 * [ecg-grammars](https://github.com/icsi-berkeley/ecg-grammars)
      * **Note**: the `analyzer.sh` script assumes this is installed in the same directory as `framework_code`
