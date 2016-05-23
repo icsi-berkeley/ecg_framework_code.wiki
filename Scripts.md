@@ -20,6 +20,6 @@ The ECG Analyzer can be run with Python via Jython. The `analyzer.sh` script run
 
 **Bash**:  
 `sh analyzer.sh`  
-OR
+OR  
 `./analyzer.sh`
 
