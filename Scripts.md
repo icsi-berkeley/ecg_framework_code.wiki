@@ -35,10 +35,13 @@ If you're only interested in visualizing n-tuples, and not performing a "smoke t
 
 `./ntuples.sh`
 
-This runs the `CoreSpecializer` and a proxy of the `Analyzer`, which communicates with the Jython Analyzer via a local server. You can visualize n-tuples for sentence fragments or whole phrases:
+This runs the `CoreSpecializer` and a proxy of the `Analyzer`, which communicates with the Jython Analyzer via a local server. You can visualize n-tuples for sentence fragments or whole sentences:
 
 `> the box `  
 `{givenness: uniquelyIdentifiable`  
 ` number: singular`  
 ` type: box}`
 
+Try out different sentences, like _John saw the box_ or _John pushed the box into the room_. If the Analyzer is unable to parse the utterance, you'll get an error resembling the following:
+
+`<Fault: No parse found for: 'John created the box into the room'`
