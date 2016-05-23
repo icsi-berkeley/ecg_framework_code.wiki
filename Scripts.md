@@ -44,4 +44,4 @@ This runs the `CoreSpecializer` and a proxy of the `Analyzer`, which communicate
 
 Try out different sentences, like _John saw the box_ or _John pushed the box into the room_. If the Analyzer is unable to parse the utterance, you'll get an error resembling the following:
 
-`<Fault: No parse found for: 'John created the box into the room'`
+`<Fault: No parse found for: 'John created the box into the room'>`
