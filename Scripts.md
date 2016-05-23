@@ -11,7 +11,7 @@ Although the [framework_code repository](https://github.com/icsi-berkeley/framew
 
 **Note**: Once you clone the repository, you'll also want to set your `PYTHONPATH` in your `bash_profile` to point to:
 
-`{INSTALL_PATH}`/framework_code/src/main
+`{INSTALL_PATH}/framework_code/src/main`
 
 
 # Running the Analyzer
