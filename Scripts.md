@@ -16,5 +16,10 @@ Although the [framework_code repository](https://github.com/icsi-berkeley/framew
 
 # Running the Analyzer
 
-The ECG Analyzer can be run with Python via Jython
+The ECG Analyzer can be run with Python via Jython. The `analyzer.sh` script runs the Analyzer using, by default, the `research` grammar.
+
+**Bash**:  
+`sh analyzer.sh`  
+OR
+`./analyzer.sh`
 
