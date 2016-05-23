@@ -2,12 +2,19 @@ Although the [framework_code repository](https://github.com/icsi-berkeley/framew
 
 # System Requirements
 
+The system has been tested on OSX and Linux environments.
+
+The following packages are required:
+
 * [Python (versions 2.7 and up should work)](https://www.python.org/)
 * [Pyre](https://github.com/zeromq/pyre), a python port of [Zyre](https://github.com/zeromq/zyre): Unzip `ecg-package.tar.gz` and follow the instructions in INSTALL
 * [Jython](http://www.jython.org), python for the java platform
+* [Six](https://pypi.python.org/pypi/six), a python package for python 2/3 compatibility.
+
+You will also need the following repository from GitHub:
+
 * [ecg-grammars](https://github.com/icsi-berkeley/ecg-grammars)
      * **Note**: the `analyzer.sh` script assumes this is installed in the same directory as `framework_code`
-* [Six](https://pypi.python.org/pypi/six), a python package for python 2/3 compatibility.
 
 **Note**: Once you clone the repository, you'll also want to set your `PYTHONPATH` in your `bash_profile` to point to:
 
