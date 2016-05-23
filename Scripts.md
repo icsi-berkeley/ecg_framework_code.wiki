@@ -45,3 +45,11 @@ This runs the `CoreSpecializer` and a proxy of the `Analyzer`, which communicate
 Try out different sentences, like _John saw the box_ or _John pushed the box into the room_. If the Analyzer is unable to parse the utterance, you'll get an error resembling the following:
 
 `<Fault: No parse found for: 'John created the box into the room'>`
+
+# End-to-End System
+
+To run the entire end-to-end system (the UI-Agent and the Problem Solver), use the following command:
+
+`./setup.sh`
+
+This will input language to the [UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent), which outputs an n-tuple produced by the Specializer (as seen above). If the intent or "mood" of the n-tuple is identified (`command`, `assertion`, `query`, etc.), it is sent to the [Problem Solver](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules using the [communication modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules).
