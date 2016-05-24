@@ -7,7 +7,7 @@ The system has been tested on OSX and Linux environments.
 The following packages are required:
 
 * [Python (versions 2.7 and up should work)](https://www.python.org/)
-* [Pyre](https://github.com/zeromq/pyre), a python port of [Zyre](https://github.com/zeromq/zyre): Unzip `ecg-package.tar.gz` and follow the instructions in INSTALL
+* [Pyre](https://github.com/zeromq/pyre), a python port of [Zyre](https://github.com/zeromq/zyre): use `pip install https://github.com/zeromq/pyre/archive/master.zip`
 * [Jython](http://www.jython.org), python for the java platform
 * [Six](https://pypi.python.org/pypi/six), a python package for python 2/3 compatibility.
 
