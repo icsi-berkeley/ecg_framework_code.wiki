@@ -4,7 +4,7 @@ To run the system, see [Scripts](https://github.com/icsi-berkeley/framework_code
 
 ***
 
-The [framework_code](https://github.com/icsi-berkeley/framework_code) repository contains code for the core modules of the general NLU system. These modules are all implemented to facilitate easy retargeting of the system to new application domains. Even without retargeting, the core modules function as an integrated starter application.
+The [ecg_framework_code](https://github.com/icsi-berkeley/ecg_framework_code) repository contains code for the core modules of the general NLU system. These modules are all implemented to facilitate easy retargeting of the system to new application domains. Even without retargeting, the core modules function as an integrated starter application.
 
 ![(Diagram for System Architecture)](https://github.com/icsi-berkeley/framework_code/blob/master/docs/diagram.png)
 
