@@ -53,6 +53,8 @@ Try out different sentences, like _John saw the box_ or _John pushed the box int
 
 `<Fault: No parse found for: 'John created the box into the room'>`
 
+For more information on which sentences should parse, see the [ECG grammar documentation](https://github.com/icsi-berkeley/ecg_grammars/wiki/Core-Grammar:-Content-and-Partitioning).
+
 # End-to-End System
 
 To run the entire end-to-end system (the UI-Agent and the Problem Solver), use the following command:
