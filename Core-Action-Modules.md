@@ -20,7 +20,7 @@ The Core Problem Solver doesn't have an actualized world model, since there's no
 
 ... As well as a method for updating this world model:
 
-[update_world(self, discovered=[])(https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L111-113)
+[update_world(self, discovered=[])](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L111-113)
 
 This method adds discovered items to the world model. Of course, both this method and the attribute should be extended or overridden for a given application. 
 
