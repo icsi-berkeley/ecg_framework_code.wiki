@@ -124,9 +124,43 @@ This returns True if PRONOUN and REF are compatible, and False if not. Two objec
 
 ### Implementation/Limitations
 
-During specialization, object-descriptors are added to the `self._stacked` field whenever a role in an n-tuple template is filled. For example, the [Force-Application n-tuple template](https://github.com/icsi-berkeley/ecg_framework_code/blob/master/src/main/nluas/parameter_templates.json#L45-58) contains a role for the `actedUpon` object:
+During specialization, object-descriptors are added to the `self._stacked` field whenever a role in an n-tuple template is filled. For example, the [Force-Application n-tuple template](https://github.com/icsi-berkeley/ecg_framework_code/blob/master/src/main/nluas/parameter_templates.json#L45-48) contains a role for the `actedUpon` object:
 
 `John pushed [the box]<actedUpon> into the room.`
+
+Thus, once the Specializer fills this role, the object-descriptor is added to the `self._stacked` list.
+
+If you compare this implementation to other reference resolution gadgets, it's actually quite different. You'll notice that it uses very little syntactic information, other than the implicit fact that these roles are NP-heads. For most cases, it works as expected, because the antecedent of a pronoun usually isn't embedded within an NP:
+
+`Robot1, move to the box near the green box, then push it!`
+
+In the above sentence, _it_ is much more likely to refer to the whole NP, _the box near the green box_, rather than the embedded NP, _the green box_. However, the limitation of this implementation is that if a referent isn't the value of a role in an n-tuple template, it won't be added to the `self._stacked` list -- unless, as in the case of `self.get_spgValue`, the code for a particular slot is ordered to do so. 
+
+Essentially, the current implementation assumes that all items on `self._stacked` are potential referents, and the filtering procedure then compares RD information, such as gender and number, to eliminate referents. The alternative would be to add all object-descriptors to `self._stacked`, and apply a more rigorous filtering procedure.
+
+### Future directions
+
+**(1)**
+The reference resolution process could be significantly enhanced. The most obvious flaw in the current design is that the answer is deterministic, rather than probabilistic. Given that much of the Specializer is this way, this particular issue is probably not particularly pressing; however, if someone wanted to implement a more serious treatment of reference resolution, this would be one aspect to incorporate.
+
+**(2)**
+Another room for development is incorporating more syntactic information. Syntactic information is passed to the Specializer in the form of the constructional spans from the ECG Analyzer. Constructional spans give the name of a construction, and the span of words (and punctuation marks, etc.) in the original sentence it includes, e.g.:
+
+`the man ran into the room`  
+`ActiveMotionPath[2, 6]: "ran into the room"`
+
+The "left" index of the span is the start-word, and the "right" index is the index of the end-word plus one.
+
+The UI-Agent passes the span information to the Specializer with the `set_spans` method, but currently, nothing is done with this information.
+
+**(3)**
+Finally, it would be interesting to incorporate more semantics into the reference resolution. As mentioned above, the actionary can be passed into the "resolve_referents" method, but the procedure for determining compatibility with actionaries is hard-coded; presumably, there should be a way to set this externally, whether in the grammar or in some sort of table, perhaps facilitated by the [Token Tool](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Token-Tool). The general problem of semantic incompatibilities is addressed [below](#resolving-semantic-incompatibilities). 
+
+Thus far, the semantics for determining compatibility has come primarily from the RD (gender, number, etc.). However, many cases of referent resolution are much more complex, and depend on the verb. Additionally, it's not just that the verb places ontological-category constraints on the antecedent, but the whole frame evoked by the verb:
+
+`the city denied the protesters a permit because they advocated/feared violence`
+
+The [Winograd Schema Challenge](https://en.wikipedia.org/wiki/Winograd_Schema_Challenge) is an example of referent resolution challenges that are grounded in semantics, not syntax, and which require detailed world knowledge to carry out. This is something ECG and the Core Specializer could likely do (with the help of a resource like FrameNet), and I hope to try this out at some point, but so far the system does not have this capability. 
 
 ## Resolving Semantic Incompatibilities 
 
