@@ -122,6 +122,12 @@ Recovering the referent consists of several steps:
 
 This returns True if PRONOUN and REF are compatible, and False if not. Two object-descriptors are compatible if all of their key/value pairs are compatible in the language ontology (excepting the "referent" value).
 
+### Implementation/Limitations
+
+During specialization, object-descriptors are added to the `self._stacked` field whenever a role in an n-tuple template is filled. For example, the [Force-Application n-tuple template](https://github.com/icsi-berkeley/ecg_framework_code/blob/master/src/main/nluas/parameter_templates.json#L45-58) contains a role for the `actedUpon` object:
+
+`John pushed [the box]<actedUpon> into the room.`
+
 ## Resolving Semantic Incompatibilities 
 
 The Core Specializer also resolves certain semantic incompatibilities that the ECG Analyzer is unable to eliminate. Hypothetically, an ECG Grammar could be devised to eliminate these issues, but previous attempts have resulted in overly complex grammars that lose much of the compositionality that makes ECG so powerful. 
