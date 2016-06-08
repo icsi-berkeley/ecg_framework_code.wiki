@@ -153,6 +153,8 @@ The "left" index of the span is the start-word, and the "right" index is the ind
 
 The UI-Agent passes the span information to the Specializer with the `set_spans` method, but currently, nothing is done with this information.
 
+Previous work [(Oliva et al, 2012)](http://www.icsi.berkeley.edu/pubs/ai/ontologydriven12.pdf) has incorporated syntactic information into the resolution module, and it would not be difficult to incorporate this. 
+
 **(3)**
 Finally, it would be interesting to incorporate more semantics into the reference resolution. As mentioned above, the actionary can be passed into the "resolve_referents" method, but the procedure for determining compatibility with actionaries is hard-coded; presumably, there should be a way to set this externally, whether in the grammar or in some sort of table, perhaps facilitated by the [Token Tool](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Token-Tool). The general problem of semantic incompatibilities is addressed [below](#resolving-semantic-incompatibilities). 
 
