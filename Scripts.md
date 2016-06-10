@@ -65,7 +65,7 @@ Instead, if you're interested in seeing _action_ produced by n-tuples, we recomm
 
 `> Robot1, push the blue box north!`
 
-And see text output describing the movements of a robot in a simulated world. This requires cloning the [ecg_robot_code repository](https://github.com/icsi-berkeley/ecg_robot_code), ideally in the same directory as ecg_framework_code
+And see text output describing the movements of a robot in a simulated world. This requires cloning the [ecg_robot_code repository](https://github.com/icsi-berkeley/ecg_robot_code), ideally in the same directory as ecg_framework_code, and running the scripts from that repository. 
 
 ### Testing the Communication Module
 
