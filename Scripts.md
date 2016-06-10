@@ -59,7 +59,17 @@ For more information on which sentences should parse, see the [ECG grammar docum
 
 # End-to-End System
 
-To run the entire end-to-end system (the UI-Agent and the Problem Solver), use the following command:
+Because "core" is intended to be domain-independent, the "core" version of the end-to-end system will only test that the [communication module](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules) work, and that n-tuples are transmitted from the UI-Agent to the Problem Solver. 
+
+Instead, if you're interested in seeing _action_ produced by n-tuples, we recommend that you download the [ecg_robot_code repository](https://github.com/icsi-berkeley/ecg_robot_code) and follow the instructions on the wiki for the [text-based demo](https://github.com/icsi-berkeley/ecg_robot_code/wiki/Tutorial:-Text-Based-Demo). This allows the user to type in commands, such as:
+
+`> Robot1, push the blue box north!`
+
+And see text output describing the movements of a robot in a simulated world. This requires cloning the [ecg_robot_code repository](https://github.com/icsi-berkeley/ecg_robot_code), ideally in the same directory as ecg_framework_code
+
+### Testing the Communication Module
+
+If you _are_ just interested in testing the end-to-end system, muse the following command:
 
 `./setup.sh`
 
