@@ -12,6 +12,7 @@ The following packages are required:
 * [Pyre](https://github.com/zeromq/pyre), a python port of [Zyre](https://github.com/zeromq/zyre): use `pip install https://github.com/zeromq/pyre/archive/master.zip`
 * [Jython](http://www.jython.org), python for the java platform
 * [Six](https://pypi.python.org/pypi/six), a python package for python 2/3 compatibility.
+* Java
 
 You will also need the following repository from GitHub:
 
