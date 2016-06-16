@@ -10,6 +10,24 @@ In general, we believe that retargeting the application to a new application con
 4. Extend [existing Core Specializer](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Specializer) and [Problem Solver](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Action-Modules) as needed for application.  
 5. Build and test the new product.
 
+Below are two hypothetical examples of retargeting. One is for an imagined "cooking" robot, and the other is for a system that makes predictions about economic states and policies based on metaphors in language.
+
+# Cooking
+
+# KARMA
+
+KARMA [(Naryanan, 1997)](http://www1.icsi.berkeley.edu/~snarayan/thesis.pdf) was a system that made predictions about economic states and policies based on metaphors in language. The original project did not include a module for language analysis, however, and assumed as input an ntuple-like feature-structure. 
+
+We considered how one would integrate a working KARMA system with our system, and came up with the steps below.
+
+1. Identify application domain and its relevant vocabulary, as well as the API; if the API doesn't exist, define/design it.  
+
+**Domain**: Economic policy metaphors
+**Vocabulary**:
+   _Source_: MOTION (stumble, collapse...)
+             HEALTH (cure, prescribe, sick ...)
+   _TARGET_: ECONOMIC POLICY (economy, depression..)
+**App**: (after) KARMA
 
 
 
