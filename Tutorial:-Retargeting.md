@@ -31,6 +31,7 @@ We considered how one would integrate a working KARMA system with our system, an
 
 2. Design [n-tuple templates](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to convey semantics to Problem Solver. 
 
+```
 Action_is_Motion: {  
    mover: @India  
    actionary: @stumble  
@@ -43,5 +44,16 @@ Action_is_Motion: {
        frame: Creation  
    }  
 }  
+```
+
+
+3. Add relevant tokens (and schemas/constructions, if necessary) to the grammar with the [Token Tool](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Token-Tool).
+
+```
+India :: Country :: self.m.referent <-- @India  
+Stumble :: SelfMotion :: self.m.actionary <-- @stumble  
+Policy :: AbstractNoun :: self.m.ontological-category <-- @policy  
+Implement :: CreationType :: self.m.actionary <-- @implement  
+```
 
 
