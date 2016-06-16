@@ -20,7 +20,7 @@ KARMA [(Naryanan, 1997)](http://www1.icsi.berkeley.edu/~snarayan/thesis.pdf) was
 
 We considered how one would integrate a working KARMA system with our system, and came up with the steps below.
 
-1. Identify application domain and its relevant vocabulary, as well as the API; if the API doesn't exist, define/design it.  
+1) Identify application domain and its relevant vocabulary, as well as the API; if the API doesn't exist, define/design it.  
 
 **Domain**: Economic policy metaphors  
 **Vocabulary**:  
@@ -29,7 +29,7 @@ We considered how one would integrate a working KARMA system with our system, an
    _TARGET_: ECONOMIC POLICY (economy, depression..)  
 **App**: (after) KARMA  
 
-2. Design [n-tuple templates](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to convey semantics to Problem Solver. 
+2) Design [n-tuple templates](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to convey semantics to Problem Solver. 
 
 ```
 Action_is_Motion: {  
@@ -47,7 +47,7 @@ Action_is_Motion: {
 ```
 
 
-3. Add relevant tokens (and schemas/constructions, if necessary) to the grammar with the [Token Tool](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Token-Tool).
+3) Add relevant tokens (and schemas/constructions, if necessary) to the grammar with the [Token Tool](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Token-Tool).
 
 ```
 India :: Country :: self.m.referent <-- @India  
