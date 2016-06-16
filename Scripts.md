@@ -21,7 +21,7 @@ You will also need the following repository from GitHub:
 
 **Note**: Once you clone the repository, you'll also want to set your `PYTHONPATH` in your `bash_profile` to point to:
 
-`{INSTALL_PATH}/framework_code/src/main`
+`{INSTALL_PATH}/ecg_framework_code/src/main`
 
 
 # Initializing the Analyzer
