@@ -22,13 +22,26 @@ We considered how one would integrate a working KARMA system with our system, an
 
 1. Identify application domain and its relevant vocabulary, as well as the API; if the API doesn't exist, define/design it.  
 
-**Domain**: Economic policy metaphors
-**Vocabulary**:
-   _Source_: MOTION (stumble, collapse...)
-             HEALTH (cure, prescribe, sick ...)
-   _TARGET_: ECONOMIC POLICY (economy, depression..)
-**App**: (after) KARMA
+**Domain**: Economic policy metaphors  
+**Vocabulary**:  
+   _Source_: MOTION (stumble, collapse...)  
+             HEALTH (cure, prescribe, sick ...)  
+   _TARGET_: ECONOMIC POLICY (economy, depression..)  
+**App**: (after) KARMA  
 
+2. Design [n-tuple templates](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to convey semantics to Problem Solver. 
 
+Action_is_Motion: {  
+   mover: @India  
+   actionary: @stumble  
+   aspect: @progressive  
+   frame: SelfMotion  
+   action: {   
+       actionary: @implement  
+       createdThing: @policy  
+       creator: @India  
+       frame: Creation  
+   }  
+}  
 
 
