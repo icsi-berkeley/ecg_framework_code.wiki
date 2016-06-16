@@ -27,6 +27,9 @@ We considered how one would integrate a working KARMA system with our system, an
    _TARGET_: ECONOMIC POLICY (economy, depression..)  
 **App**: (after) KARMA  
 
+Example sentence:  
+`India is stumbling in implementing its economic policy`
+
 2) Design [n-tuple templates](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules#n-tuple-templates) to convey semantics to Problem Solver. 
 
 ```
