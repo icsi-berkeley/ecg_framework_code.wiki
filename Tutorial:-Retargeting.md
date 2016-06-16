@@ -59,8 +59,13 @@ Implement :: CreationType :: self.m.actionary <-- @implement
 
 4) Extend [existing Core Specializer](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Specializer) and [Problem Solver](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Action-Modules) as needed for application.  
 
-'TBD'
+`TBD`
 
 5) Build and test the new product.
+
+`India is stumbling in implementing its economic policy.`  
+
+`Metaphor: DIFFICULTIES ARE OBSTACLES`
+`Metaphor: INDIA IS A MOVER`
 
 
