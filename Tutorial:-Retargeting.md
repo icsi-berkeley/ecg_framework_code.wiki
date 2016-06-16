@@ -65,7 +65,7 @@ Implement :: CreationType :: self.m.actionary <-- @implement
 
 `India is stumbling in implementing its economic policy.`  
 
-`Metaphor: DIFFICULTIES ARE OBSTACLES`
-`Metaphor: INDIA IS A MOVER`
+`Metaphor: DIFFICULTIES ARE OBSTACLES`  
+`Metaphor: INDIA IS A MOVER ALONG A PATH`  
 
 
