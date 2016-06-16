@@ -10,9 +10,7 @@ In general, we believe that retargeting the application to a new application con
 4. Extend [existing Core Specializer](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Specializer) and [Problem Solver](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Action-Modules) as needed for application.  
 5. Build and test the new product.
 
-Below are two hypothetical examples of retargeting. One is for an imagined "cooking" robot, and the other is for a system that makes predictions about economic states and policies based on metaphors in language.
-
-# Cooking
+Below is a hypothetical example of retargeting this system to a new domain.
 
 # KARMA
 
@@ -56,10 +54,10 @@ Policy :: AbstractNoun :: self.m.ontological-category <-- @policy
 Implement :: CreationType :: self.m.actionary <-- @implement  
 ```
 
-4. Extend [existing Core Specializer](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Specializer) and [Problem Solver](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Action-Modules) as needed for application.  
+4) Extend [existing Core Specializer](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Specializer) and [Problem Solver](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Action-Modules) as needed for application.  
 
 'TBD'
 
-5. Build and test the new product.
+5) Build and test the new product.
 
 
