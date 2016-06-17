@@ -71,7 +71,15 @@ The implementation of these methods is entirely application-dependent, but as a 
 
 `get_move_info(parameters)`
 
-### [solve_serial(self, parameters, predicate)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L188-190)
+### [route_dispatch(dispatch, parameters)](https://github.com/icsi-berkeley/ecg_framework_code/blob/master/src/main/nluas/app/core_solver.py#L188-190)
+
+Calls `dispatch` on `parameters`. In general, this is just called by `route_action`, but this abstraction here serves the purpose of allowing `route_dispatch` to put the dispatch function on a command queue, like so:
+
+`self.commandQ.put((self.priority, self.get_tiebreaker(), (dispatch_function, parameters)))`
+
+The above command is in the `QueueSolver`, which inherits from the `CoreProblemSolver`. This isn't necessary for most purposes, but is relevant for those interested in X-nets. 
+
+### [solve_serial(self, parameters, predicate)](https://github.com/icsi-berkeley/framework_code/blob/master/src/main/nluas/app/core_solver.py#L201-203)
 
 This method takes in an n-tuple representing a serial process (e.g., "push the blue box north, then push the green one south"), and solves the component processes in order ("process1", then "process2") by calling _route_action_. Ordering is specified by the grammar of the sentence, as seen below;
 
