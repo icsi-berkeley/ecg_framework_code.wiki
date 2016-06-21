@@ -59,7 +59,17 @@ Implement :: CreationType :: self.m.actionary <-- @implement
 
 4) Extend [existing Core Specializer](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Specializer) and [Problem Solver](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Action-Modules) as needed for application.  
 
-`TBD`
+We didn't actually implement the application, but here is text describing how the Problem Solver can be extended:
+
+```
+Technically, one needs to extend the CoreProblemSolver Python class for this, and add API calls as appropriate. This involves some programming, but it also gives a system integrator considerable flexibility for all kinds of APIs, no matter if they are based on HTTP requests, Sockets, or other protocols.  
+```
+
+And the Core Specializer:
+
+``` 
+Extending the Specializer can be done by subclassing the existing CoreSpecializer, and adding or overriding existing methods when appropriate. The main methods of the CoreSpecializer govern how the Specializer crawls the SemSpec according to the declarative instructions provided by ActionSpec templates; these methods should not have to change. However, if the application-specific Problem Solver needs new types of ``descriptors'', some new code for extracting the right information and formatting it appropriately might be necessary. 
+```
 
 5) Build and test the new product.
 
