@@ -1,6 +1,6 @@
 Although the [framework_code repository](https://github.com/icsi-berkeley/framework_code) is not linked to any particular application, users can still run the integrated system, with the only "action" being the Problem Solver printing out n-tuples. 
 
-**NOTE**: If you're interested primarily in viewing Semantic Specifications produced by the ECG Analyzer, the [ECG Workbench](https://github.com/icsi-berkeley/ecg_workbench_release) has a nice graphical visualization; instructions on viewing this can be found [here](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Viewing-SemSpecs). 
+**NOTE**: If you're interested primarily in viewing Semantic Specifications produced by the ECG Analyzer, the [ECG Workbench](https://github.com/icsi-berkeley/ecg_workbench_release) has a nice graphical visualization; instructions on using this can be found [here](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Viewing-SemSpecs). 
 
 # System Requirements
 
