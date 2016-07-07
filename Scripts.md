@@ -67,8 +67,7 @@ The Speech-Agent requires installing Kaldi or downloading the compiled binaries,
 This sets up the Speech-Agent, which receives audio input and produces text output. Text output is sent to the UI-Agent, which converts it all to lower-case, and then handles it the same way it would normal text-input (from the Text-Agent). 
 
 ## Different Utterance Packages
-
-Note that to produce parses of the Kaldi output, the `utterance-speech` package is needed, as opposed to `utterance-text`. This removes the requirements for punctuation, and instead allows input like:
+To produce parses of the Kaldi output, the `utterance-speech` package is needed, as opposed to `utterance-text`. This removes the requirements for punctuation, and instead allows input like:
 
 `is the box red`
 
@@ -76,7 +75,9 @@ This can be handled in the preferences file. See [here](https://github.com/icsi-
 
 Then, in `analyzer.sh` (see above), you'll want to make sure that the path to the grammar points to the new preferences file, such as:
 
-`jython -m analyzer ../ecg_grammars/research_speech.prefs`
+`jython -m analyzer ../ecg_grammars/compRobots.prefs`
+
+**Note**: We've already done this for the `research.prefs` file (see the `research_speech.prefs` file in [ecg_grammars](https://github.com/icsi-berkeley/ecg_grammars)), so you can use this as a guide.
 
 # End-to-End System
 
