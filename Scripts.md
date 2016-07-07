@@ -58,6 +58,22 @@ Try out different sentences, like _John saw the box_ or _John pushed the box int
 
 For more information on which sentences should parse, see the [ECG grammar documentation](https://github.com/icsi-berkeley/ecg_grammars/wiki/Core-Grammar:-Content-and-Partitioning).
 
+# Running the Speech-Agent
+
+The Speech-Agent requires installing Kaldi or downloading the compiled binaries, as well as other dependencies, which can be found [here](https://github.com/icsi-berkeley/ecg_homepage/wiki/Getting-Started#installing-and-running-speech-recognition). The Speech-Agent can be run with the `speech.sh` file:
+
+`./speech.sh`
+
+This sets up the Speech-Agent, which receives audio input and produces text output. Text output is sent to the UI-Agent, which converts it all to lower-case, and then handles it the same way it would normal text-input (from the Text-Agent). 
+
+## Different Utterance Packages
+
+Note that to produce parses of the Kaldi output, the `utterance-speech` package is needed, as opposed to `utterance-text`. This removes the requirements for punctuation, and instead allows input like:
+
+`is the box red`
+
+This can be handled in the preferences file. See [here](https://github.com/icsi-berkeley/ecg_grammars/wiki/Preferences-File) for more information about the preferences file. You can clone an existing preferences file, like `compRobots.prefs`, and call it `compRobots_speech.prefs`. You'll want to modify the packages under `PACKAGE_NAME`. Instead of importing `utterance-text`, add a line for `utterance-speech`. 
+
 # End-to-End System
 
 Because "core" is intended to be domain-independent, the "core" version of the end-to-end system will only test that the [communication module](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules) works, and that n-tuples are transmitted from the UI-Agent to the Problem Solver. 
