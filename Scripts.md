@@ -74,6 +74,10 @@ Note that to produce parses of the Kaldi output, the `utterance-speech` package 
 
 This can be handled in the preferences file. See [here](https://github.com/icsi-berkeley/ecg_grammars/wiki/Preferences-File) for more information about the preferences file. You can clone an existing preferences file, like `compRobots.prefs`, and call it `compRobots_speech.prefs`. You'll want to modify the packages under `PACKAGE_NAME`. Instead of importing `utterance-text`, add a line for `utterance-speech`. 
 
+Then, in `analyzer.sh` (see above), you'll want to make sure that the path to the grammar points to the new preferences file, such as:
+
+`jython -m analyzer ../ecg_grammars/research_speech.prefs`
+
 # End-to-End System
 
 Because "core" is intended to be domain-independent, the "core" version of the end-to-end system will only test that the [communication module](https://github.com/icsi-berkeley/ecg_framework_code/wiki/Core-Communication-Modules) works, and that n-tuples are transmitted from the UI-Agent to the Problem Solver. 
