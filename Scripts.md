@@ -1,4 +1,4 @@
-Although the [framework_code repository](https://github.com/icsi-berkeley/framework_code) is not linked to any particular application, users can still run the integrated system, with the only "action" being the Problem Solver printing out n-tuples. 
+Although the [framework_code repository](https://github.com/icsi-berkeley/framework_code) is not linked to any particular application, users can still run the integrated system, with the only "action" being the Problem Solver printing out n-tuples. Be sure to download the code for the latest stable release from [here](https://github.com/icsi-berkeley/ecg_framework_code/releases).
 
 **NOTE**: If you're interested primarily in viewing Semantic Specifications produced by the ECG Analyzer, the [ECG Workbench](https://github.com/icsi-berkeley/ecg_workbench_release) has a nice graphical visualization; instructions on using this can be found [here](https://github.com/icsi-berkeley/ecg_workbench_release/wiki/Viewing-SemSpecs). 
 
@@ -19,7 +19,7 @@ You will also need the following repository from GitHub:
 * [ecg-grammars](https://github.com/icsi-berkeley/ecg-grammars)
      * **Note**: the `analyzer.sh` script assumes this is installed in the same directory as `framework_code`
 
-**Note**: Once you clone the repository, you'll also want to set your `PYTHONPATH` in your `bash_profile` to point to:
+**Note**: Once you download the [latest stable release of ecg_framework_code](https://github.com/icsi-berkeley/ecg_framework_code/releases), you'll also want to set your `PYTHONPATH` in your `bash_profile` to point to:
 
 `{INSTALL_PATH}/ecg_framework_code/src/main`
 
