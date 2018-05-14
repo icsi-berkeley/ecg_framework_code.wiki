@@ -91,8 +91,8 @@ And see text output describing the movements of a robot in a simulated world. Th
 
 ### Testing the Communication Module
 
-If you _are_ just interested in testing the end-to-end system, muse the following command:
+If you _are_ just interested in testing the end-to-end system, use the following command:
 
 `./setup.sh`
 
-This will input language to the [UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent), which outputs an n-tuple produced by the Specializer (as seen above). If the intent or "mood" of the n-tuple is identified (`command`, `assertion`, `query`, etc.), it is sent to the [Problem Solver](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules) using the [communication modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules). The `CoreProblemSolver` then prints out the key features of the n-tuple. 
+This will input language to the [UI-Agent](https://github.com/icsi-berkeley/framework_code/wiki/Core-Language-Modules#core-ui-agent), which outputs an n-tuple produced by the Specializer (as seen above). If the intent or "mood" of the n-tuple is identified (`command`, `assertion`, `query`, etc.), it is sent to the [Problem Solver](https://github.com/icsi-berkeley/framework_code/wiki/Core-Action-Modules) using the [communication modules](https://github.com/icsi-berkeley/framework_code/wiki/Core-Communication-Modules). The `CoreProblemSolver` then prints out the key features of the n-tuple. Note, that in the script `setup.sh`, the first argument to `user_agent.py` script is a path the preferences file. Change this to match the location of the grammar you are running.
